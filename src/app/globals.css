@@ -27,17 +27,16 @@ html, body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
   box-sizing: border-box;
 }
 
-/* Previne zoom no iOS em inputs com fonte < 16px */
-input, select, textarea, button {
+/* Previne zoom no iOS exclusivamente em inputs/selects/textareas de formulários */
+input, select, textarea {
   font-size: 16px;
 }
 
 @media (min-width: 640px) {
-  input, select, textarea, button {
+  input, select, textarea {
     font-size: inherit;
   }
 }

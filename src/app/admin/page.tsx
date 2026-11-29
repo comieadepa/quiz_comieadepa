@@ -654,199 +654,198 @@ export default function AdminPage() {
         {/* SIDEBAR */}
         <aside
           className={`
-            fixed lg:static inset-y-0 left-0 z-40 bg-[#1F0406] border-r border-[#D8BC86]/20 text-slate-200 transition-all duration-300 ease-in-out flex flex-col justify-between shadow-xl lg:shadow-none
-            ${mobileMenuOpen ? "translate-x-0 w-64 max-w-[85vw]" : "-translate-x-full lg:translate-x-0"}
-            ${sidebarCollapsed ? "lg:w-18" : "lg:w-64"}
+            fixed lg:static inset-y-0 left-0 z-40 bg-[#420B0F] border-r border-[#D8BC86]/25 text-slate-100 transition-all duration-200 ease-in-out flex flex-col justify-between shadow-2xl lg:shadow-none font-sans
+            ${mobileMenuOpen ? "translate-x-0 w-[240px] max-w-[85vw]" : "-translate-x-full lg:translate-x-0"}
+            ${sidebarCollapsed ? "lg:w-[68px]" : "lg:w-[240px]"}
           `}
           style={{ top: "53px" }}
         >
-          <nav className="p-3 space-y-1 overflow-y-auto">
+          <nav className="p-2 space-y-0.5 overflow-y-auto">
             {/* 1. Visão Geral */}
             <button
               onClick={() => { setActiveSection("visao_geral"); setMobileMenuOpen(false); }}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer text-left ${
+              className={`w-full flex items-center gap-2.5 px-3 min-h-[44px] lg:min-h-[36px] rounded-md text-[13px] font-medium transition-colors cursor-pointer text-left whitespace-nowrap overflow-hidden ${
                 activeSection === "visao_geral"
-                  ? "bg-[#800020] text-amber-200 shadow-xs border border-amber-400/20"
-                  : "text-slate-300 hover:bg-white/5 hover:text-white"
+                  ? "bg-[#6A0E17] text-amber-300 border-l-2 border-amber-400 font-medium"
+                  : "text-rose-100/85 hover:bg-white/10 hover:text-white"
               }`}
             >
-              <LayoutDashboard className="w-[18px] h-[18px] shrink-0 text-amber-400/90" />
-              {!sidebarCollapsed && <span>Visão Geral</span>}
+              <LayoutDashboard className="w-4 h-4 shrink-0 text-amber-300" />
+              {!sidebarCollapsed && <span className="truncate">Visão Geral</span>}
             </button>
 
             {/* 2. Plenária */}
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 onClick={() => setPlenariaSubmenuOpen(!plenariaSubmenuOpen)}
-                className="w-full flex items-center justify-between px-3 py-2 text-[11px] font-semibold text-amber-200/60 uppercase tracking-wider hover:text-amber-200 transition-colors"
+                className="w-full flex items-center justify-between px-3 min-h-[44px] lg:min-h-[36px] text-[13px] font-medium text-amber-200/90 hover:text-white transition-colors cursor-pointer text-left whitespace-nowrap overflow-hidden"
               >
                 <div className="flex items-center gap-2.5">
-                  <Vote className="w-[18px] h-[18px] text-amber-400/90 shrink-0" />
-                  {!sidebarCollapsed && <span>Plenária</span>}
+                  <Vote className="w-4 h-4 text-amber-300 shrink-0" />
+                  {!sidebarCollapsed && <span className="truncate">Plenária</span>}
                 </div>
-                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${plenariaSubmenuOpen ? "rotate-180" : ""}`} />}
+                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 text-amber-200/70 transition-transform duration-200 ${plenariaSubmenuOpen ? "rotate-180" : ""}`} />}
               </button>
 
               {(plenariaSubmenuOpen || sidebarCollapsed) && (
-                <div className={`space-y-0.5 ${!sidebarCollapsed ? "pl-7 mt-1 border-l border-white/5 ml-4" : ""}`}>
+                <div className={`space-y-0.5 ${!sidebarCollapsed ? "pl-4 mt-0.5 border-l border-white/10 ml-3.5" : ""}`}>
                   <button
                     onClick={() => { setActiveSection("plenaria_controle"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
-                      activeSection === "plenaria_controle" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
+                    className={`w-full text-left px-2.5 min-h-[44px] lg:min-h-[34px] rounded-md text-[12px] font-normal transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap overflow-hidden ${
+                      activeSection === "plenaria_controle" ? "bg-[#6A0E17] text-amber-300 font-medium" : "text-rose-100/75 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <Radio className="w-4 h-4 text-amber-400/80 shrink-0" />
-                    {!sidebarCollapsed && <span>Controle Operacional</span>}
+                    <Radio className="w-4 h-4 text-amber-300/80 shrink-0" />
+                    {!sidebarCollapsed && <span className="truncate">Controle Operacional</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("plenaria_resultados"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
-                      activeSection === "plenaria_resultados" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
+                    className={`w-full text-left px-2.5 min-h-[44px] lg:min-h-[34px] rounded-md text-[12px] font-normal transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap overflow-hidden ${
+                      activeSection === "plenaria_resultados" ? "bg-[#6A0E17] text-amber-300 font-medium" : "text-rose-100/75 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <BarChart3 className="w-4 h-4 text-amber-400/80 shrink-0" />
-                    {!sidebarCollapsed && <span>Resultados Detalhados</span>}
+                    <BarChart3 className="w-4 h-4 text-amber-300/80 shrink-0" />
+                    {!sidebarCollapsed && <span className="truncate">Resultados</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("plenaria_qrcode"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
-                      activeSection === "plenaria_qrcode" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
+                    className={`w-full text-left px-2.5 min-h-[44px] lg:min-h-[34px] rounded-md text-[12px] font-normal transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap overflow-hidden ${
+                      activeSection === "plenaria_qrcode" ? "bg-[#6A0E17] text-amber-300 font-medium" : "text-rose-100/75 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <QrCode className="w-4 h-4 text-amber-400/80 shrink-0" />
-                    {!sidebarCollapsed && <span>QR Code Oficial</span>}
+                    <QrCode className="w-4 h-4 text-amber-300/80 shrink-0" />
+                    {!sidebarCollapsed && <span className="truncate">QR Code</span>}
                   </button>
                 </div>
               )}
             </div>
 
             {/* 3. Pesquisa Pública */}
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 onClick={() => setPublicaSubmenuOpen(!publicaSubmenuOpen)}
-                className="w-full flex items-center justify-between px-3 py-2 text-[11px] font-semibold text-amber-200/60 uppercase tracking-wider hover:text-amber-200 transition-colors"
+                className="w-full flex items-center justify-between px-3 min-h-[44px] lg:min-h-[36px] text-[13px] font-medium text-amber-200/90 hover:text-white transition-colors cursor-pointer text-left whitespace-nowrap overflow-hidden"
               >
                 <div className="flex items-center gap-2.5">
-                  <Users className="w-[18px] h-[18px] text-amber-400/90 shrink-0" />
-                  {!sidebarCollapsed && <span>Pesquisa Pública</span>}
+                  <Users className="w-4 h-4 text-amber-300 shrink-0" />
+                  {!sidebarCollapsed && <span className="truncate">Pesquisa Pública</span>}
                 </div>
-                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${publicaSubmenuOpen ? "rotate-180" : ""}`} />}
+                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 text-amber-200/70 transition-transform duration-200 ${publicaSubmenuOpen ? "rotate-180" : ""}`} />}
               </button>
 
               {(publicaSubmenuOpen || sidebarCollapsed) && (
-                <div className={`space-y-0.5 ${!sidebarCollapsed ? "pl-7 mt-1 border-l border-white/5 ml-4" : ""}`}>
+                <div className={`space-y-0.5 ${!sidebarCollapsed ? "pl-4 mt-0.5 border-l border-white/10 ml-3.5" : ""}`}>
                   <button
                     onClick={() => { setActiveSection("publica_entrevistas"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
-                      activeSection === "publica_entrevistas" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
+                    className={`w-full text-left px-2.5 min-h-[44px] lg:min-h-[34px] rounded-md text-[12px] font-normal transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap overflow-hidden ${
+                      activeSection === "publica_entrevistas" ? "bg-[#6A0E17] text-amber-300 font-medium" : "text-rose-100/75 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <FileText className="w-4 h-4 text-amber-400/80 shrink-0" />
-                    {!sidebarCollapsed && <span>Entrevistas</span>}
+                    <FileText className="w-4 h-4 text-amber-300/80 shrink-0" />
+                    {!sidebarCollapsed && <span className="truncate">Entrevistas</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("publica_entrevistadores"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
-                      activeSection === "publica_entrevistadores" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
+                    className={`w-full text-left px-2.5 min-h-[44px] lg:min-h-[34px] rounded-md text-[12px] font-normal transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap overflow-hidden ${
+                      activeSection === "publica_entrevistadores" ? "bg-[#6A0E17] text-amber-300 font-medium" : "text-rose-100/75 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <UserCheck className="w-4 h-4 text-amber-400/80 shrink-0" />
-                    {!sidebarCollapsed && <span>Entrevistadores</span>}
+                    <UserCheck className="w-4 h-4 text-amber-300/80 shrink-0" />
+                    {!sidebarCollapsed && <span className="truncate">Entrevistadores</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("publica_resultados"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
-                      activeSection === "publica_resultados" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
+                    className={`w-full text-left px-2.5 min-h-[44px] lg:min-h-[34px] rounded-md text-[12px] font-normal transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap overflow-hidden ${
+                      activeSection === "publica_resultados" ? "bg-[#6A0E17] text-amber-300 font-medium" : "text-rose-100/75 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <BarChart3 className="w-4 h-4 text-amber-400/80 shrink-0" />
-                    {!sidebarCollapsed && <span>Resultados de Campo</span>}
+                    <BarChart3 className="w-4 h-4 text-amber-300/80 shrink-0" />
+                    {!sidebarCollapsed && <span className="truncate">Resultados</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("publica_qrcode"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
-                      activeSection === "publica_qrcode" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
+                    className={`w-full text-left px-2.5 min-h-[44px] lg:min-h-[34px] rounded-md text-[12px] font-normal transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap overflow-hidden ${
+                      activeSection === "publica_qrcode" ? "bg-[#6A0E17] text-amber-300 font-medium" : "text-rose-100/75 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <QrCode className="w-4 h-4 text-amber-400/80 shrink-0" />
-                    {!sidebarCollapsed && <span>QR Code Público</span>}
+                    <QrCode className="w-4 h-4 text-amber-300/80 shrink-0" />
+                    {!sidebarCollapsed && <span className="truncate">QR Code</span>}
                   </button>
                 </div>
               )}
             </div>
 
             {/* 4. Documentos */}
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 onClick={() => setDocumentosSubmenuOpen(!documentosSubmenuOpen)}
-                className="w-full flex items-center justify-between px-3 py-2 text-[11px] font-semibold text-amber-200/60 uppercase tracking-wider hover:text-amber-200 transition-colors"
+                className="w-full flex items-center justify-between px-3 min-h-[44px] lg:min-h-[36px] text-[13px] font-medium text-amber-200/90 hover:text-white transition-colors cursor-pointer text-left whitespace-nowrap overflow-hidden"
               >
                 <div className="flex items-center gap-2.5">
-                  <FileSpreadsheet className="w-[18px] h-[18px] text-amber-400/90 shrink-0" />
-                  {!sidebarCollapsed && <span>Documentos</span>}
+                  <FileSpreadsheet className="w-4 h-4 text-amber-300 shrink-0" />
+                  {!sidebarCollapsed && <span className="truncate">Documentos</span>}
                 </div>
-                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${documentosSubmenuOpen ? "rotate-180" : ""}`} />}
+                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 text-amber-200/70 transition-transform duration-200 ${documentosSubmenuOpen ? "rotate-180" : ""}`} />}
               </button>
 
               {(documentosSubmenuOpen || sidebarCollapsed) && (
-                <div className={`space-y-0.5 ${!sidebarCollapsed ? "pl-7 mt-1 border-l border-white/5 ml-4" : ""}`}>
+                <div className={`space-y-0.5 ${!sidebarCollapsed ? "pl-4 mt-0.5 border-l border-white/10 ml-3.5" : ""}`}>
                   <button
                     onClick={() => { setActiveSection("documentos_relatorios"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
-                      activeSection === "documentos_relatorios" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
+                    className={`w-full text-left px-2.5 min-h-[44px] lg:min-h-[34px] rounded-md text-[12px] font-normal transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap overflow-hidden ${
+                      activeSection === "documentos_relatorios" ? "bg-[#6A0E17] text-amber-300 font-medium" : "text-rose-100/75 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <FileText className="w-4 h-4 text-amber-400/80 shrink-0" />
-                    {!sidebarCollapsed && <span>Relatórios PDF</span>}
+                    <FileText className="w-4 h-4 text-amber-300/80 shrink-0" />
+                    {!sidebarCollapsed && <span className="truncate">Relatórios PDF</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("documentos_exportacoes"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
-                      activeSection === "documentos_exportacoes" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
+                    className={`w-full text-left px-2.5 min-h-[44px] lg:min-h-[34px] rounded-md text-[12px] font-normal transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap overflow-hidden ${
+                      activeSection === "documentos_exportacoes" ? "bg-[#6A0E17] text-amber-300 font-medium" : "text-rose-100/75 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <FileSpreadsheet className="w-4 h-4 text-amber-400/80 shrink-0" />
-                    {!sidebarCollapsed && <span>Exportações CSV / XLSX</span>}
+                    <FileSpreadsheet className="w-4 h-4 text-amber-300/80 shrink-0" />
+                    {!sidebarCollapsed && <span className="truncate">Exportações</span>}
                   </button>
                 </div>
               )}
             </div>
 
-            {/* 5. Inteligência Institucional por IA */}
-            <div className="pt-2">
+            {/* 5. Inteligência por IA */}
+            <div className="pt-1">
               <button
                 onClick={() => { setActiveSection("inteligencia_ia"); setMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer text-left ${
+                className={`w-full flex items-center gap-2.5 px-3 min-h-[44px] lg:min-h-[36px] rounded-md text-[13px] font-medium transition-colors cursor-pointer text-left whitespace-nowrap overflow-hidden ${
                   activeSection === "inteligencia_ia"
-                    ? "bg-[#800020] text-amber-200 shadow-xs border border-amber-400/20"
-                    : "text-slate-300 hover:bg-white/5 hover:text-white"
+                    ? "bg-[#6A0E17] text-amber-300 border-l-2 border-amber-400 font-medium"
+                    : "text-rose-100/85 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <Sparkles className="w-[18px] h-[18px] shrink-0 text-amber-400/90" />
-                {!sidebarCollapsed && <span>Inteligência por IA</span>}
+                <Sparkles className="w-4 h-4 shrink-0 text-amber-300" />
+                {!sidebarCollapsed && <span className="truncate">Inteligência por IA</span>}
               </button>
             </div>
 
             {/* 6. Configurações */}
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 onClick={() => { setActiveSection("configuracoes"); setMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer text-left ${
+                className={`w-full flex items-center gap-2.5 px-3 min-h-[44px] lg:min-h-[36px] rounded-md text-[13px] font-medium transition-colors cursor-pointer text-left whitespace-nowrap overflow-hidden ${
                   activeSection === "configuracoes"
-                    ? "bg-[#800020] text-amber-200 shadow-xs border border-amber-400/20"
-                    : "text-slate-300 hover:bg-white/5 hover:text-white"
+                    ? "bg-[#6A0E17] text-amber-300 border-l-2 border-amber-400 font-medium"
+                    : "text-rose-100/85 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <Settings className="w-[18px] h-[18px] shrink-0 text-amber-400/90" />
-                {!sidebarCollapsed && <span>Configurações</span>}
+                <Settings className="w-4 h-4 shrink-0 text-amber-300" />
+                {!sidebarCollapsed && <span className="truncate">Configurações</span>}
               </button>
             </div>
           </nav>
 
           {!sidebarCollapsed && (
-            <div className="p-3 m-3 rounded-lg bg-white/5 border border-white/5 text-[11px] text-slate-400 text-center">
-              <span className="font-semibold text-slate-300">COMIEADEPA • AGO 2026</span>
-              <p className="text-[10px] text-slate-500 mt-0.5">Central Integrada</p>
+            <div className="px-3 py-2 border-t border-white/10 text-[11px] text-amber-200/60 text-center select-none">
+              <span>COMIEADEPA • AGO 2026</span>
             </div>
           )}
         </aside>
