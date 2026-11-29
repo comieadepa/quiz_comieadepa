@@ -41,6 +41,7 @@ import {
   Printer,
   Download
 } from "lucide-react";
+import { QRCodeCard } from "@/components/QRCodeCard";
 
 interface OfficialSurveyResponse {
   id: string;
@@ -1577,39 +1578,13 @@ export default function AdminPage() {
 
           {/* SEÇÃO 4: PLENÁRIA - QR CODE */}
           {activeSection === "plenaria_qrcode" && (
-            <div className="space-y-6 max-w-xl mx-auto text-center">
-              <div>
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                  QR Code da Plenária
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500 font-medium">
-                  Acesso direto ao formulário institucional oficial da AGO 2026
-                </p>
-              </div>
-
-              <div className="bg-white rounded-3xl p-8 border-2 border-[#D8BC86]/60 shadow-lg flex flex-col items-center gap-4">
-                <div className="p-4 bg-[#FAF0E1] border border-[#DFC392] rounded-2xl">
-                  <div className="w-56 h-56 bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-center">
-                    <QrCode className="w-44 h-44 text-[#800020]" />
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <span className="text-xs font-bold text-slate-500 uppercase">Endereço de Acesso Oficial</span>
-                  <p className="text-sm font-mono font-bold text-[#800020] break-all">
-                    https://comieadepapesquisa.vercel.app/pesquisa
-                  </p>
-                </div>
-
-                <Link
-                  href="/pesquisa"
-                  target="_blank"
-                  className="mt-2 px-6 py-2.5 rounded-xl bg-[#800020] hover:bg-[#6b0814] text-white text-xs font-bold uppercase tracking-wider transition-all"
-                >
-                  Abrir Formulário no Navegador
-                </Link>
-              </div>
-            </div>
+            <QRCodeCard
+              title="QR Code Oficial da Plenária"
+              subtitle="Acesso direto ao formulário institucional dos ministros votantes na AGO 2026"
+              url="https://comieadepapesquisa.vercel.app/pesquisa"
+              badgeText="Plenária Oficial"
+              filenamePrefix="Plenaria_Oficial"
+            />
           )}
 
           {/* SEÇÕES DE PESQUISA PÚBLICA */}
@@ -1723,33 +1698,15 @@ export default function AdminPage() {
             </div>
           )}
 
+          {/* SEÇÃO PÚBLICA - QR CODE PÚBLICO */}
           {activeSection === "publica_qrcode" && (
-            <div className="space-y-6 max-w-xl mx-auto text-center py-6">
-              <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-[#800020]/10 text-[#800020] flex items-center justify-center">
-                  <QrCode className="w-7 h-7" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900">QR Code da Pesquisa Pública</h3>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Aponte a câmera do celular para abrir o questionário de campo no navegador
-                  </p>
-                </div>
-
-                <div className="p-4 bg-white border-2 border-slate-200 rounded-2xl shadow-inner">
-                  {/* QR Code gerado dinamicamente via serviço seguro de renderização */}
-                  <img
-                    src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://comieadepapesquisa.vercel.app/pesquisa-publica"
-                    alt="QR Code Pesquisa Pública"
-                    className="w-48 h-48 mx-auto"
-                  />
-                </div>
-
-                <div className="text-xs font-mono text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
-                  https://comieadepapesquisa.vercel.app/pesquisa-publica
-                </div>
-              </div>
-            </div>
+            <QRCodeCard
+              title="QR Code da Pesquisa Pública"
+              subtitle="Aponte a câmera do celular para abrir o questionário de campo no navegador"
+              url="https://comieadepapesquisa.vercel.app/pesquisa-publica"
+              badgeText="Pesquisa Pública de Campo"
+              filenamePrefix="Pesquisa_Publica"
+            />
           )}
 
           {/* SEÇÃO PÚBLICA - GESTÃO DE ENTREVISTADORES (LOTE 04) */}
