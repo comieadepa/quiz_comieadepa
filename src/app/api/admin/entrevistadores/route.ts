@@ -48,9 +48,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Nome completo é obrigatório." }, { status: 400 });
     }
 
+    // Garante que o código, mesmo se enviado como número (ex: 00123 ou 07), seja tratado estritamente como texto preservando zeros à esquerda
+    let codigoInformado = "";
+    if (codigo !== undefined && codigo !== null) {
+      codigoInformado = String(codigo).trim();
+    }
+
     // Se não forneceu código, gera um código legível no formato 'ENT-XXXX'
-    const codigoVisivel = (codigo && codigo.trim()) 
-      ? codigo.trim().toUpperCase() 
+    const codigoVisivel = codigoInformado.length > 0
+      ? codigoInformado.toUpperCase() 
       : `ENT-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
 
     const codigoHash = hashCodigoAcesso(codigoVisivel);
@@ -112,10 +118,13 @@ export async function PATCH(request: NextRequest) {
     if (nome_completo) updatePayload.nome_completo = nome_completo.trim();
     if (telefone !== undefined) updatePayload.telefone = telefone ? telefone.trim() : null;
 
-    if (novo_codigo && novo_codigo.trim()) {
-      const codigoVisivel = novo_codigo.trim().toUpperCase();
-      updatePayload.codigo_visivel = codigoVisivel;
-      updatePayload.codigo_acesso_hash = hashCodigoAcesso(codigoVisivel);
+    if (novo_codigo !== undefined && novo_codigo !== null) {
+      const codigoFormatado = String(novo_codigo).trim();
+      if (codigoFormatado.length > 0) {
+        const codigoVisivel = codigoFormatado.toUpperCase();
+        updatePayload.codigo_visivel = codigoVisivel;
+        updatePayload.codigo_acesso_hash = hashCodigoAcesso(codigoVisivel);
+      }
     }
 
     const { data, error } = await supabaseAdmin

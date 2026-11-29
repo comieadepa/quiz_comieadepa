@@ -67,15 +67,16 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const { codigo } = await request.json();
-
-    if (!codigo || typeof codigo !== "string" || !codigo.trim()) {
+    const body = await request.json();
+    const rawCodigo = body?.codigo;
+    if (rawCodigo === undefined || rawCodigo === null || String(rawCodigo).trim().length === 0) {
       return NextResponse.json(
         { error: "Código de acesso é obrigatório." },
         { status: 400 }
       );
     }
 
+    const codigo = String(rawCodigo).trim();
     const codigoHash = hashCodigoAcesso(codigo);
     const supabaseAdmin = getAdminSupabase();
 
