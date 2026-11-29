@@ -27,7 +27,7 @@ export async function GET() {
     ] = await Promise.all([
       supabaseAdmin
         .from("respostas_pesquisa_oficial")
-        .select("id, created_at, regiao, q1_gestao_nota, q2_dificuldade_igrejas, q3_demandas_regiao, q4_prestacao_contas, q5_amparo_ministerial, q6_frequencia_visitas, q7_formacao_teologica, q8_comentario_livre")
+        .select("id, created_at, regiao, q1_gestao_nota, q2_dificuldade_igrejas, q3_demandas_regiao, q4_prestacao_contas, q5_amparo_ministerial, q6_frequencia_visitas, q7_formacao_teologica, q8_comentario_livre, respostas_completas")
         .order("created_at", { ascending: false }),
       supabaseAdmin
         .from("respostas_pesquisa_publica")
@@ -122,6 +122,7 @@ export async function GET() {
     const q6Map: Record<string, number> = {};
     const q7Map: Record<string, number> = {};
     const muralComentarios: { id: string; regiao: string; comentario: string; nota: number; data: string }[] = [];
+    const outrasDificuldadesEspecificadas: { id: string; regiao: string; texto: string; data: string }[] = [];
 
     plenariaList.forEach((r) => {
       const nota = r.q1_gestao_nota;
@@ -134,6 +135,16 @@ export async function GET() {
       if (r.q5_amparo_ministerial) q5Map[r.q5_amparo_ministerial] = (q5Map[r.q5_amparo_ministerial] || 0) + 1;
       if (r.q6_frequencia_visitas) q6Map[r.q6_frequencia_visitas] = (q6Map[r.q6_frequencia_visitas] || 0) + 1;
       if (r.q7_formacao_teologica) q7Map[r.q7_formacao_teologica] = (q7Map[r.q7_formacao_teologica] || 0) + 1;
+
+      const outraTexto = r.respostas_completas?.q2_dificuldade_outra_texto;
+      if (outraTexto && String(outraTexto).trim().length > 0) {
+        outrasDificuldadesEspecificadas.push({
+          id: r.id,
+          regiao: r.regiao,
+          texto: String(outraTexto).trim(),
+          data: r.created_at,
+        });
+      }
 
       if (r.q8_comentario_livre && r.q8_comentario_livre.trim()) {
         muralComentarios.push({
@@ -239,6 +250,7 @@ export async function GET() {
           q6_visitas: toPercentArray(q6Map, totalPlenaria),
           q7_teologica: toPercentArray(q7Map, totalPlenaria),
         },
+        outras_dificuldades: outrasDificuldadesEspecificadas,
         mural_comentarios: muralComentarios,
       },
       publica_analytics: {

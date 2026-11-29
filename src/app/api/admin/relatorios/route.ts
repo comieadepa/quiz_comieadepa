@@ -128,6 +128,7 @@ export async function GET(request: NextRequest) {
           "Regiao Pastoral",
           "Nota Gestao Administrativa",
           "Dificuldade Principal",
+          "Dificuldade Especificada (Outra)",
           "Demandas Atendidas",
           "Prestacao de Contas",
           "Amparo Ministerial",
@@ -135,20 +136,24 @@ export async function GET(request: NextRequest) {
           "Formacao Teologica",
           "Comentarios / Observacoes Livres",
         ];
-        const rows = plenaria.map((r) => [
-          r.id,
-          new Date(r.created_at).toLocaleString("pt-BR"),
-          r.totem_id || "totem_geral",
-          r.regiao,
-          r.q1_gestao_nota,
-          r.q2_dificuldade_igrejas,
-          r.q3_demandas_regiao,
-          r.q4_prestacao_contas,
-          r.q5_amparo_ministerial,
-          r.q6_frequencia_visitas,
-          r.q7_formacao_teologica,
-          r.q8_comentario_livre || "",
-        ]);
+        const rows = plenaria.map((r) => {
+          const outraTexto = r.respostas_completas?.q2_dificuldade_outra_texto || "";
+          return [
+            r.id,
+            new Date(r.created_at).toLocaleString("pt-BR"),
+            r.totem_id || "totem_geral",
+            r.regiao,
+            r.q1_gestao_nota,
+            r.q2_dificuldade_igrejas,
+            outraTexto,
+            r.q3_demandas_regiao,
+            r.q4_prestacao_contas,
+            r.q5_amparo_ministerial,
+            r.q6_frequencia_visitas,
+            r.q7_formacao_teologica,
+            r.q8_comentario_livre || "",
+          ];
+        });
 
         const xml = generateExcelXml("Plenária AGO 2026", headers, rows);
         return new NextResponse(xml, {
@@ -221,6 +226,7 @@ export async function GET(request: NextRequest) {
           "Regiao Pastoral",
           "Nota Gestao Administrativa (0 a 10)",
           "Dificuldade Principal",
+          "Dificuldade Especificada (Outra)",
           "Demandas Atendidas",
           "Prestacao de Contas",
           "Amparo Ministerial",
@@ -231,6 +237,7 @@ export async function GET(request: NextRequest) {
         csvContent += headers.map((h) => `"${h}"`).join(";") + "\r\n";
 
         plenaria.forEach((r) => {
+          const outraTexto = r.respostas_completas?.q2_dificuldade_outra_texto || "";
           const row = [
             r.id,
             new Date(r.created_at).toLocaleString("pt-BR"),
@@ -238,6 +245,7 @@ export async function GET(request: NextRequest) {
             sanitizeForSpreadsheet(r.regiao),
             r.q1_gestao_nota,
             sanitizeForSpreadsheet(r.q2_dificuldade_igrejas),
+            sanitizeForSpreadsheet(outraTexto),
             sanitizeForSpreadsheet(r.q3_demandas_regiao),
             sanitizeForSpreadsheet(r.q4_prestacao_contas),
             sanitizeForSpreadsheet(r.q5_amparo_ministerial),

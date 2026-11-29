@@ -121,7 +121,7 @@ export async function POST(request: NextRequest) {
       { data: plenariaAll },
       { data: publicaAll },
     ] = await Promise.all([
-      supabaseAdmin.from("respostas_pesquisa_oficial").select("id, regiao, q1_gestao_nota, q8_comentario_livre"),
+      supabaseAdmin.from("respostas_pesquisa_oficial").select("id, regiao, q1_gestao_nota, q8_comentario_livre, respostas_completas"),
       supabaseAdmin.from("respostas_pesquisa_publica").select("id, t1_pastor_filiado, t2_regiao, q1_momento_convencao, q2_falta_regiao, q3_espaco_ou_proximidade, q4_parentes_funcoes, q5_igreja_politica, q7_candidato_enfraquece_imagem, q9_chapa2_uniao_desconforto, q10_liberdade_discordar, q13_recado_presidente"),
     ]);
 
@@ -145,11 +145,25 @@ export async function POST(request: NextRequest) {
 
     if (modulo === "plenaria" || modulo === "geral") {
       plenariaFiltrada.forEach((r) => {
+        // Coleta comentários livres
         if (r.q8_comentario_livre && r.q8_comentario_livre.trim().length > 3) {
           const { cleanText, safeToSend } = sanitizeAndFilterPII(r.q8_comentario_livre);
           if (safeToSend && cleanText.length > 3) {
             relatosPlenaria.push({
               origem: "Plenária - Sugestão/Comentário Livre",
+              regiao: r.regiao,
+              texto: cleanText,
+            });
+          }
+        }
+
+        // Coleta especificação complementar da dificuldade 'Outra'
+        const outraDificuldade = r.respostas_completas?.q2_dificuldade_outra_texto;
+        if (outraDificuldade && String(outraDificuldade).trim().length > 2) {
+          const { cleanText, safeToSend } = sanitizeAndFilterPII(String(outraDificuldade));
+          if (safeToSend && cleanText.length > 2) {
+            relatosPlenaria.push({
+              origem: "Plenária - Dificuldade Regional (Outra Especificada)",
               regiao: r.regiao,
               texto: cleanText,
             });

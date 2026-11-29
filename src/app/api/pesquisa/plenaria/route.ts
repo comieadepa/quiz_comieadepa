@@ -66,6 +66,7 @@ export async function POST(request: NextRequest) {
       totem_id,
       q1_gestao_nota,
       q2_dificuldade_igrejas,
+      q2_dificuldade_outra_texto,
       q3_demandas_regiao,
       q4_prestacao_contas,
       q5_amparo_ministerial,
@@ -77,6 +78,11 @@ export async function POST(request: NextRequest) {
 
     if (!submission_token || !regiao || q1_gestao_nota === undefined) {
       return NextResponse.json({ error: "Dados incompletos da pesquisa." }, { status: 400 });
+    }
+
+    // Se selecionou "outra", a especificação é obrigatória
+    if (q2_dificuldade_igrejas === "outra" && (!q2_dificuldade_outra_texto || !String(q2_dificuldade_outra_texto).trim())) {
+      return NextResponse.json({ error: "Por favor, especifique a dificuldade ao selecionar a opção Outra." }, { status: 400 });
     }
 
     const supabaseAdmin = getAdminSupabase();
@@ -109,6 +115,11 @@ export async function POST(request: NextRequest) {
     }
 
     // 2. Gravação oficial segura no banco
+    const payloadRespostasCompletas = {
+      ...(respostas_completas || {}),
+      q2_dificuldade_outra_texto: q2_dificuldade_igrejas === "outra" ? String(q2_dificuldade_outra_texto || "").trim() : null,
+    };
+
     const record = {
       submission_token,
       regiao: regiao.trim(),
@@ -121,7 +132,7 @@ export async function POST(request: NextRequest) {
       q6_frequencia_visitas,
       q7_formacao_teologica,
       q8_comentario_livre: q8_comentario_livre ? String(q8_comentario_livre).trim() : null,
-      respostas_completas: respostas_completas || {},
+      respostas_completas: payloadRespostasCompletas,
     };
 
     const { error: insertErr } = await supabaseAdmin

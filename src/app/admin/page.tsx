@@ -56,6 +56,7 @@ interface OfficialSurveyResponse {
   q6_frequencia_visitas: string;
   q7_formacao_teologica: string;
   q8_comentario_livre?: string;
+  respostas_completas?: any;
 }
 
 interface GestaoResumo {
@@ -1401,7 +1402,14 @@ export default function AdminPage() {
                               </span>
                             </td>
                             <td className="py-3 px-4 text-slate-700 capitalize">
-                              {r.q2_dificuldade_igrejas.replace(/_/g, " ")}
+                              <div>
+                                <span>{r.q2_dificuldade_igrejas.replace(/_/g, " ")}</span>
+                                {r.respostas_completas?.q2_dificuldade_outra_texto && (
+                                  <span className="block text-[10px] text-amber-800 font-medium font-sans">
+                                    "{r.respostas_completas.q2_dificuldade_outra_texto}"
+                                  </span>
+                                )}
+                              </div>
                             </td>
                             <td className="py-3 px-4 text-slate-700 capitalize">
                               {r.q3_demandas_regiao}
@@ -1570,6 +1578,36 @@ export default function AdminPage() {
                       </div>
                     </div>
                   </div>
+
+                  {/* Dificuldades Especificadas na Opção 'Outra' (Q2) */}
+                  {dashboardsData?.plenaria_analytics?.outras_dificuldades && dashboardsData.plenaria_analytics.outras_dificuldades.length > 0 && (
+                    <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-4">
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider">
+                          Dificuldades Regionais Especificadas na Opção "Outra" (Q2)
+                        </h4>
+                        <span className="text-xs text-slate-500 font-semibold">
+                          {dashboardsData.plenaria_analytics.outras_dificuldades.length} especificação(ões) registrada(s)
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                        {dashboardsData.plenaria_analytics.outras_dificuldades.map((item: any) => (
+                          <div key={item.id} className="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/70 space-y-1.5">
+                            <div className="flex items-center justify-between text-[11px] font-bold text-[#800020]">
+                              <span>Região: {item.regiao}</span>
+                              <span className="text-[10px] text-slate-400 font-mono font-normal">
+                                {new Date(item.data).toLocaleDateString("pt-BR")}
+                              </span>
+                            </div>
+                            <p className="text-xs text-slate-800 leading-relaxed font-medium">
+                              "{item.texto}"
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Mural de Sugestões e Comentários (Q8) */}
                   <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-4">

@@ -399,6 +399,40 @@ export async function GET(request: NextRequest) {
         columnStyles: { 0: { cellWidth: "auto" }, 1: { cellWidth: 35, halign: "center" }, 2: { cellWidth: 45, halign: "center" }, 3: { cellWidth: 35, halign: "right", fontStyle: "bold" } },
         bodyStyles: { fontSize: 8 },
       });
+      currentY = (doc as any).lastAutoTable.finalY + 6;
+
+      // Se for relatório analítico ou executivo da plenária, inclui as dificuldades citadas
+      const outrasDificuldades = plenaria
+        .map((r) => r.respostas_completas?.q2_dificuldade_outra_texto)
+        .filter((t): t is string => Boolean(t && String(t).trim().length > 0));
+
+      if (outrasDificuldades.length > 0 && !tipo.includes("publica")) {
+        if (currentY > pageHeight - 40) {
+          doc.addPage();
+          currentY = 20;
+        }
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(COLOR_VINHO[0], COLOR_VINHO[1], COLOR_VINHO[2]);
+        doc.text("DIFICULDADES ESPECIFICADAS NA OPÇÃO 'OUTRA' (PLENÁRIA)", margin, currentY);
+        currentY += 4;
+
+        const diffBody = outrasDificuldades.slice(0, 15).map((txt, idx) => [
+          String(idx + 1),
+          txt
+        ]);
+
+        autoTable(doc, {
+          startY: currentY,
+          margin: { left: margin, right: margin },
+          head: [["#", "Especificação Declarada pelo Ministro"]],
+          body: diffBody,
+          headStyles: { fillColor: [128, 0, 32], textColor: [255, 255, 255], fontSize: 8 },
+          columnStyles: { 0: { cellWidth: 10, halign: "center" }, 1: { cellWidth: "auto" } },
+          bodyStyles: { fontSize: 8, textColor: [30, 41, 59] },
+        });
+      }
     }
 
     // Aplica rodapés e numeração de páginas em todo o documento

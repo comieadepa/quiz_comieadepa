@@ -82,6 +82,7 @@ export default function PesquisaPage() {
   const [currentStep, setCurrentStep] = useState(0); 
   const [regiao, setRegiao] = useState("");
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [outraDificuldadeTexto, setOutraDificuldadeTexto] = useState("");
   const [comentarioLivre, setComentarioLivre] = useState("");
   const [isCompleted, setIsCompleted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -182,6 +183,7 @@ export default function PesquisaPage() {
         totem_id: totemId,
         q1_gestao_nota: parseInt(answers[1] || "0", 10),
         q2_dificuldade_igrejas: answers[2] || "outra",
+        q2_dificuldade_outra_texto: answers[2] === "outra" ? outraDificuldadeTexto.trim() : null,
         q3_demandas_regiao: answers[3] || "as_vezes",
         q4_prestacao_contas: answers[4] || "nao_conheco",
         q5_amparo_ministerial: answers[5] || "em_parte",
@@ -193,6 +195,7 @@ export default function PesquisaPage() {
           submission_token: token,
           regiao: regiao.trim(),
           ...answers,
+          q2_dificuldade_outra_texto: answers[2] === "outra" ? outraDificuldadeTexto.trim() : null,
           8: comentarioLivre.trim(),
         },
       };
@@ -282,7 +285,9 @@ export default function PesquisaPage() {
     ? regiao.trim().length > 0 
     : currentQuestion?.optional 
       ? true 
-      : Boolean(currentAnswer);
+      : currentQuestion?.id === 2 && currentAnswer === "outra"
+        ? outraDificuldadeTexto.trim().length > 0
+        : Boolean(currentAnswer);
 
   return (
     <main className="relative w-full min-h-screen min-h-[100dvh] bg-[#591013] flex flex-col items-center justify-center p-2 sm:p-5 md:p-8 landscape-compact-py overflow-x-hidden overflow-y-auto select-none">
@@ -508,6 +513,31 @@ export default function PesquisaPage() {
                         </button>
                       );
                     })}
+                  </div>
+                )}
+
+                {/* CAMPO DE ESPECIFICAÇÃO QUANDO 'OUTRA' FOR SELECIONADA NA PERGUNTA 2 */}
+                {currentQuestion.id === 2 && currentAnswer === "outra" && (
+                  <div className="w-full max-w-3xl mx-auto mt-3 p-3.5 sm:p-4 rounded-2xl bg-amber-50/70 border-2 border-[#D8BC86] shadow-xs space-y-1.5 transition-all">
+                    <label className="block text-xs sm:text-sm font-bold uppercase tracking-wider text-[#800020]">
+                      Especifique a dificuldade (Obrigatório):
+                    </label>
+                    <input
+                      type="text"
+                      value={outraDificuldadeTexto}
+                      onChange={(e) => {
+                        setOutraDificuldadeTexto(e.target.value);
+                        setSubmitError(null);
+                      }}
+                      placeholder="Especifique a dificuldade..."
+                      maxLength={180}
+                      autoFocus
+                      className="w-full bg-white border-2 border-[#D8BC86] focus:border-[#800020] rounded-xl px-4 py-3 text-sm sm:text-base text-[#1A0307] font-medium outline-none transition-all placeholder:text-[#9E8B78] shadow-inner"
+                    />
+                    <div className="flex justify-between items-center text-[11px] text-[#8C6D47]">
+                      <span>{outraDificuldadeTexto.trim().length === 0 ? "Por favor, digite a especificação para avançar." : "Dificuldade especificada"}</span>
+                      <span>{outraDificuldadeTexto.length} / 180 caracteres</span>
+                    </div>
                   </div>
                 )}
               </div>
