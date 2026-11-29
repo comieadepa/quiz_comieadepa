@@ -18,6 +18,7 @@ import {
   Lightbulb,
   Scale,
   Award,
+  Download,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -26,9 +27,9 @@ function RelatorioPrintContent() {
   const searchParams = useSearchParams();
   const tipo = searchParams.get("tipo") || "executivo_plenaria";
   const modulo = searchParams.get("modulo") || "geral";
-  const auto = searchParams.get("auto");
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
 
   useEffect(() => {
     const loadRelatorio = async () => {
@@ -61,15 +62,33 @@ function RelatorioPrintContent() {
     loadRelatorio();
   }, [tipo, modulo]);
 
-  // Disparo automático de impressão se parametrizado (?auto=print)
-  useEffect(() => {
-    if (!loading && data && auto === "print") {
-      const timer = setTimeout(() => {
-        window.print();
-      }, 700);
-      return () => clearTimeout(timer);
+  // Função para download direto do PDF real gerado pelo servidor sem abrir caixa de impressão
+  const handleDownloadRealPdf = async () => {
+    setDownloadingPdf(true);
+    try {
+      const url = `/api/admin/relatorios/pdf?tipo=${tipo}&modulo=${modulo}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Falha ao gerar arquivo PDF.");
+
+      const blob = await res.blob();
+      const downloadUrl = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = downloadUrl;
+      const defaultName = tipo === "inteligencia_ia" 
+        ? "Relatorio_Inteligencia_Institucional_COMIEADEPA_AGO2026.pdf" 
+        : `Relatorio_${tipo}_COMIEADEPA_AGO2026.pdf`;
+      a.download = defaultName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(downloadUrl);
+    } catch (err) {
+      console.error("Erro no download direto de PDF:", err);
+      alert("Não foi possível gerar o arquivo PDF. Tente novamente.");
+    } finally {
+      setDownloadingPdf(false);
     }
-  }, [loading, data, auto]);
+  };
 
   if (loading) {
     return (
@@ -120,10 +139,28 @@ function RelatorioPrintContent() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => window.print()}
-            className="px-5 py-2.5 rounded-xl bg-[#800020] text-white text-xs font-bold shadow-md hover:bg-[#600018] flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold shadow-xs hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
           >
-            <Printer className="w-4 h-4 text-[#FFD666]" />
-            <span>Imprimir / Salvar em PDF (A4)</span>
+            <Printer className="w-4 h-4 text-[#800020]" />
+            <span>Imprimir</span>
+          </button>
+
+          <button
+            onClick={handleDownloadRealPdf}
+            disabled={downloadingPdf}
+            className="px-5 py-2.5 rounded-xl bg-[#800020] text-white text-xs font-bold shadow-md hover:bg-[#600018] flex items-center gap-2 cursor-pointer disabled:opacity-50"
+          >
+            {downloadingPdf ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin text-[#FFD666]" />
+                <span>Gerando PDF Real...</span>
+              </>
+            ) : (
+              <>
+                <Download className="w-4 h-4 text-[#FFD666]" />
+                <span>Baixar PDF Direto</span>
+              </>
+            )}
           </button>
         </div>
       </div>

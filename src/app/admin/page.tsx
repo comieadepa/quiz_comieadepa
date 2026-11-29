@@ -149,6 +149,7 @@ export default function AdminPage() {
   // Módulo Inteligência Institucional por IA (Lote 07)
   const [analiseIA, setAnaliseIA] = useState<any>(null);
   const [loadingIA, setLoadingIA] = useState(false);
+  const [downloadingPdfTipo, setDownloadingPdfTipo] = useState<string | null>(null);
   const [filtroModuloIA, setFiltroModuloIA] = useState<"geral" | "plenaria" | "publica">("geral");
   const [filtroRegiaoIA, setFiltroRegiaoIA] = useState<string>("todas");
   const [iaErro, setIaErro] = useState<string | null>(null);
@@ -419,6 +420,34 @@ export default function AdminPage() {
       setIaErro("Erro de comunicação com o servidor de IA.");
     } finally {
       setLoadingIA(false);
+    }
+  };
+
+  const handleDownloadRealPdf = async (tipo: string, moduloParam?: string) => {
+    setDownloadingPdfTipo(tipo);
+    try {
+      const mod = moduloParam || filtroModuloIA;
+      const url = `/api/admin/relatorios/pdf?tipo=${tipo}&modulo=${mod}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Falha ao gerar arquivo PDF.");
+
+      const blob = await res.blob();
+      const downloadUrl = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = downloadUrl;
+      const defaultName = tipo === "inteligencia_ia" 
+        ? "Relatorio_Inteligencia_Institucional_COMIEADEPA_AGO2026.pdf" 
+        : `Relatorio_${tipo}_COMIEADEPA_AGO2026.pdf`;
+      a.download = defaultName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(downloadUrl);
+    } catch (err) {
+      console.error("Erro no download direto de PDF:", err);
+      alert("Não foi possível gerar o arquivo PDF. Tente novamente.");
+    } finally {
+      setDownloadingPdfTipo(null);
     }
   };
 
@@ -2231,14 +2260,29 @@ export default function AdminPage() {
                       Síntese da avaliação administrativa (0-10), média geral, histograma de notas e totais de votação.
                     </p>
                   </div>
-                  <a
-                    href="/admin/relatorio-print?tipo=executivo_plenaria"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#800020] hover:bg-[#600018] text-white text-xs font-bold text-center block transition-all shadow-sm"
-                  >
-                    Visualizar e Gerar PDF A4
-                  </a>
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <a
+                      href="/admin/relatorio-print?tipo=executivo_plenaria"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-[11px] font-bold text-center block transition-all shadow-2xs"
+                    >
+                      Visualizar / Imprimir
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadRealPdf("executivo_plenaria")}
+                      disabled={downloadingPdfTipo === "executivo_plenaria"}
+                      className="py-2 px-2.5 rounded-xl bg-[#800020] hover:bg-[#600018] text-white text-[11px] font-bold text-center transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      {downloadingPdfTipo === "executivo_plenaria" ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Download className="w-3 h-3" />
+                      )}
+                      <span>Baixar PDF</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* 2. Relatório Analítico Completo da Plenária */}
@@ -2252,14 +2296,29 @@ export default function AdminPage() {
                       Análise detalhada de todas as 7 perguntas objetivas com quantidades e percentuais por alternativa.
                     </p>
                   </div>
-                  <a
-                    href="/admin/relatorio-print?tipo=analitico_plenaria"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#800020] hover:bg-[#600018] text-white text-xs font-bold text-center block transition-all shadow-sm"
-                  >
-                    Visualizar e Gerar PDF A4
-                  </a>
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <a
+                      href="/admin/relatorio-print?tipo=analitico_plenaria"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-[11px] font-bold text-center block transition-all shadow-2xs"
+                    >
+                      Visualizar / Imprimir
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadRealPdf("analitico_plenaria")}
+                      disabled={downloadingPdfTipo === "analitico_plenaria"}
+                      className="py-2 px-2.5 rounded-xl bg-[#800020] hover:bg-[#600018] text-white text-[11px] font-bold text-center transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      {downloadingPdfTipo === "analitico_plenaria" ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Download className="w-3 h-3" />
+                      )}
+                      <span>Baixar PDF</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* 3. Relatório Executivo da Pesquisa Pública */}
@@ -2273,14 +2332,29 @@ export default function AdminPage() {
                       Painel das entrevistas, triagem de pastores filiados e indicadores das 4 perguntas objetivas.
                     </p>
                   </div>
-                  <a
-                    href="/admin/relatorio-print?tipo=executivo_publica"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold text-center block transition-all shadow-sm"
-                  >
-                    Visualizar e Gerar PDF A4
-                  </a>
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <a
+                      href="/admin/relatorio-print?tipo=executivo_publica"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-[11px] font-bold text-center block transition-all shadow-2xs"
+                    >
+                      Visualizar / Imprimir
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadRealPdf("executivo_publica")}
+                      disabled={downloadingPdfTipo === "executivo_publica"}
+                      className="py-2 px-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-[11px] font-bold text-center transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      {downloadingPdfTipo === "executivo_publica" ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Download className="w-3 h-3" />
+                      )}
+                      <span>Baixar PDF</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* 4. Relatório Analítico da Pesquisa Pública */}
@@ -2294,14 +2368,29 @@ export default function AdminPage() {
                       Compilado das perguntas objetivas e agrupamento temático dos relatos abertos coletados.
                     </p>
                   </div>
-                  <a
-                    href="/admin/relatorio-print?tipo=analitico_publica"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold text-center block transition-all shadow-sm"
-                  >
-                    Visualizar e Gerar PDF A4
-                  </a>
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <a
+                      href="/admin/relatorio-print?tipo=analitico_publica"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-[11px] font-bold text-center block transition-all shadow-2xs"
+                    >
+                      Visualizar / Imprimir
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadRealPdf("analitico_publica")}
+                      disabled={downloadingPdfTipo === "analitico_publica"}
+                      className="py-2 px-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-[11px] font-bold text-center transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      {downloadingPdfTipo === "analitico_publica" ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Download className="w-3 h-3" />
+                      )}
+                      <span>Baixar PDF</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* 5. Relatório Institucional Consolidado */}
@@ -2315,14 +2404,29 @@ export default function AdminPage() {
                       Documento unificado mantendo os resultados das duas pesquisas devidamente separados e auditados.
                     </p>
                   </div>
-                  <a
-                    href="/admin/relatorio-print?tipo=consolidado_institucional"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold text-center block transition-all shadow-sm"
-                  >
-                    Visualizar e Gerar PDF A4
-                  </a>
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <a
+                      href="/admin/relatorio-print?tipo=consolidado_institucional"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-[11px] font-bold text-center block transition-all shadow-2xs"
+                    >
+                      Visualizar / Imprimir
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadRealPdf("consolidado_institucional")}
+                      disabled={downloadingPdfTipo === "consolidado_institucional"}
+                      className="py-2 px-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-bold text-center transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      {downloadingPdfTipo === "consolidado_institucional" ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Download className="w-3 h-3" />
+                      )}
+                      <span>Baixar PDF</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* 6. Produtividade dos Entrevistadores */}
@@ -2336,14 +2440,29 @@ export default function AdminPage() {
                       Estatísticas de volume de entrevistas por membro credenciado, sem expor identidade de entrevistados.
                     </p>
                   </div>
-                  <a
-                    href="/admin/relatorio-print?tipo=produtividade_entrevistadores"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold text-center block transition-all shadow-sm"
-                  >
-                    Visualizar e Gerar PDF A4
-                  </a>
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <a
+                      href="/admin/relatorio-print?tipo=produtividade_entrevistadores"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2 px-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-[11px] font-bold text-center block transition-all shadow-2xs"
+                    >
+                      Visualizar / Imprimir
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadRealPdf("produtividade_entrevistadores")}
+                      disabled={downloadingPdfTipo === "produtividade_entrevistadores"}
+                      className="py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold text-center transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      {downloadingPdfTipo === "produtividade_entrevistadores" ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Download className="w-3 h-3" />
+                      )}
+                      <span>Baixar PDF</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2467,16 +2586,25 @@ export default function AdminPage() {
                     <span>Imprimir Relatório</span>
                   </a>
 
-                  <a
-                    href={`/admin/relatorio-print?tipo=inteligencia_ia&modulo=${filtroModuloIA}&auto=print`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
-                    title="Baixar em formato PDF"
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadRealPdf("inteligencia_ia", filtroModuloIA)}
+                    disabled={downloadingPdfTipo === "inteligencia_ia"}
+                    className="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    title="Baixar arquivo PDF real diretamente"
                   >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Baixar PDF</span>
-                  </a>
+                    {downloadingPdfTipo === "inteligencia_ia" ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Gerando PDF...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Baixar PDF</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
 
