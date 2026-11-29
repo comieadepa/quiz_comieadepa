@@ -1635,15 +1635,63 @@ export default function AdminPage() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase">Status Operacional</span>
-                  <div className="mt-2 flex items-center gap-2">
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
-                      pPublica?.status === "aberta" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
-                    }`}>
-                      <span className={`w-2 h-2 rounded-full ${pPublica?.status === "aberta" ? "bg-emerald-600 animate-pulse" : "bg-amber-600"}`} />
-                      {pPublica?.status === "aberta" ? "Coleta Aberta" : pPublica?.status === "encerrada" ? "Encerrada" : "Aguardando"}
-                    </span>
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <span className="text-[11px] font-bold text-slate-400 uppercase">Status Operacional</span>
+                    <div className="mt-2 flex items-center gap-2">
+                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                        pPublica?.status === "aberta" ? "bg-emerald-100 text-emerald-800" : pPublica?.status === "encerrada" ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-800"
+                      }`}>
+                        <span className={`w-2 h-2 rounded-full ${pPublica?.status === "aberta" ? "bg-emerald-600 animate-pulse" : pPublica?.status === "encerrada" ? "bg-rose-600" : "bg-amber-600"}`} />
+                        {pPublica?.status === "aberta" ? "Coleta Aberta" : pPublica?.status === "encerrada" ? "Encerrada" : "Aguardando Liberação"}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
+                    {pPublica?.status !== "aberta" ? (
+                      <button
+                        onClick={async () => {
+                          setActionLoading(true);
+                          try {
+                            await fetch("/api/admin/gestao-pesquisas", {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ acao: "abrir", pesquisaId: "publica", duracaoMinutos: 0, toleranciaMinutos: 5 })
+                            });
+                            await fetchData();
+                          } finally {
+                            setActionLoading(false);
+                          }
+                        }}
+                        disabled={actionLoading}
+                        className="w-full py-2 px-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-white" />
+                        <span>Abrir Coleta de Campo</span>
+                      </button>
+                    ) : (
+                      <button
+                        onClick={async () => {
+                          setActionLoading(true);
+                          try {
+                            await fetch("/api/admin/gestao-pesquisas", {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ acao: "encerrar", pesquisaId: "publica" })
+                            });
+                            await fetchData();
+                          } finally {
+                            setActionLoading(false);
+                          }
+                        }}
+                        disabled={actionLoading}
+                        className="w-full py-2 px-3 bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      >
+                        <Square className="w-3.5 h-3.5 fill-white" />
+                        <span>Encerrar Coleta</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 

@@ -228,6 +228,11 @@ export default function PesquisaPublicaPage() {
   // Avança para próxima pergunta ou submete
   const handleNext = async () => {
     if (currentStage === -1) {
+      if (statusPesquisa !== "aberta") {
+        setSubmitError("A coleta de campo da Pesquisa Pública está fechada ou aguardando liberação.");
+        return;
+      }
+      setSubmitError(null);
       setCurrentStage(0);
       return;
     }
@@ -483,6 +488,13 @@ export default function PesquisaPublicaPage() {
             </p>
           </div>
 
+          {submitError && (
+            <div className="p-3 mb-4 bg-red-100 border border-red-300 rounded-xl text-red-800 text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{submitError}</span>
+            </div>
+          )}
+
           <div className="space-y-3 mb-6 text-sm text-[#4A2D30]">
             <div className="flex items-start gap-2.5">
               <ShieldCheck className="w-5 h-5 text-[#20BB11] shrink-0 mt-0.5" />
@@ -498,12 +510,32 @@ export default function PesquisaPublicaPage() {
             </div>
           </div>
 
+          {statusPesquisa !== "aberta" ? (
+            <div className="text-center p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-xs font-semibold mb-2">
+              A coleta de campo está no momento com status "{statusPesquisa === "aguardando" ? "Aguardando Liberação" : "Encerrada"}".
+            </div>
+          ) : null}
+
           <button
-            onClick={() => setCurrentStage(0)}
-            className="w-full py-4 bg-gradient-to-r from-[#800020] via-[#591013] to-[#800020] text-[#FFF9F0] font-bold text-lg rounded-xl shadow-lg border border-[#D8BC86] hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            onClick={() => {
+              if (statusPesquisa !== "aberta") {
+                setSubmitError("A coleta de campo não está aberta no momento.");
+                return;
+              }
+              setSubmitError(null);
+              setCurrentStage(0);
+            }}
+            disabled={statusPesquisa !== "aberta"}
+            className="w-full py-4 bg-gradient-to-r from-[#800020] via-[#591013] to-[#800020] text-[#FFF9F0] font-bold text-lg rounded-xl shadow-lg border border-[#D8BC86] hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
-            Iniciar Entrevista
-            <ArrowRight className="w-5 h-5 text-[#FFD666]" />
+            {statusPesquisa === "aberta" ? (
+              <>
+                <span>Iniciar Entrevista</span>
+                <ArrowRight className="w-5 h-5 text-[#FFD666]" />
+              </>
+            ) : (
+              <span>Aguardando Liberação da Coleta</span>
+            )}
           </button>
         </div>
       </main>

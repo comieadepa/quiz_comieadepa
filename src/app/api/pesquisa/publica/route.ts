@@ -36,14 +36,38 @@ export async function POST(request: NextRequest) {
 
     const supabaseAdmin = getAdminSupabase();
 
-    // 1. Verifica se a pesquisa pública está aberta
+    // 1. Verifica se a pesquisa pública está aberta ou dentro da tolerância de envio
     const { data: config, error: configErr } = await supabaseAdmin
       .from("configuracao_pesquisas")
-      .select("status, expira_em, tolerancia_minutos")
+      .select("status, expira_em, tolerancia_minutos, encerrada_em")
       .eq("id", "publica")
       .maybeSingle();
 
-    if (configErr || !config || config.status !== "aberta") {
+    if (configErr || !config) {
+      return NextResponse.json(
+        { error: "A coleta de campo da Pesquisa Pública não está disponível no momento." },
+        { status: 403 }
+      );
+    }
+
+    const nowTime = Date.now();
+    const toleranciaMs = (config.tolerancia_minutos ?? 5) * 60 * 1000;
+
+    let permitidaPorTolerancia = false;
+    if (config.status === "aberta") {
+      if (config.expira_em) {
+        const expiraMs = new Date(config.expira_em).getTime();
+        permitidaPorTolerancia = nowTime <= (expiraMs + toleranciaMs);
+      } else {
+        permitidaPorTolerancia = true; // Duração manual sem expiração
+      }
+    } else if (config.status === "encerrada" && config.encerrada_em) {
+      // Se foi encerrada manualmente recentemente, respeita a tolerância para entrevistas que já estavam sendo finalizadas
+      const encerrouMs = new Date(config.encerrada_em).getTime();
+      permitidaPorTolerancia = nowTime <= (encerrouMs + toleranciaMs);
+    }
+
+    if (!permitidaPorTolerancia) {
       return NextResponse.json(
         { error: "A coleta de campo da Pesquisa Pública não está aberta no momento." },
         { status: 403 }
