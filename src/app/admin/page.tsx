@@ -912,7 +912,7 @@ export default function AdminPage() {
 
                 <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Respostas Plenária</span>
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Pesquisa de Plenária</span>
                     <h3 className="text-2xl sm:text-3xl font-black text-[#800020] mt-1">{resumo.total_plenaria}</h3>
                     <p className="text-[11px] text-slate-500 font-medium mt-1">Ministros participantes</p>
                   </div>

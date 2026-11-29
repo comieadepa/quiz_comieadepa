@@ -176,7 +176,7 @@ export async function GET(request: NextRequest) {
       autoTable(doc, {
         startY: currentY,
         margin: { left: margin, right: margin },
-        head: [["VOTOS PLENÁRIA", "PESQUISA PÚBLICA", "TOTAL PARTICIPANTES", "MÉDIA DA GESTÃO"]],
+        head: [["PESQUISA DE PLENÁRIA", "PESQUISA PÚBLICA", "TOTAL PARTICIPANTES", "MÉDIA DA GESTÃO"]],
         body: [[
           `${totalPlenaria} ministros`,
           `${totalPublica} entrevistas`,
@@ -393,7 +393,7 @@ export async function GET(request: NextRequest) {
       autoTable(doc, {
         startY: currentY,
         margin: { left: margin, right: margin },
-        head: [["Região Pastoral / Polo", "Plenária (Votos)", "Pesquisa Pública (Entrevistas)", "Total Consolidado"]],
+        head: [["Região Pastoral / Polo", "Pesquisa de Plenária", "Pesquisa Pública (Entrevistas)", "Total Consolidado"]],
         body: regBody.length > 0 ? regBody : [["Nenhum registro ainda", "0", "0", "0"]],
         headStyles: { fillColor: [128, 0, 32], textColor: [255, 255, 255], fontSize: 8.5 },
         columnStyles: { 0: { cellWidth: "auto" }, 1: { cellWidth: 35, halign: "center" }, 2: { cellWidth: 45, halign: "center" }, 3: { cellWidth: 35, halign: "right", fontStyle: "bold" } },

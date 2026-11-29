@@ -213,7 +213,7 @@ function RelatorioPrintContent() {
         {/* 2. METADADOS E SUMÁRIO QUANTITATIVO */}
         <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
           <div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase block">Respostas da Plenária</span>
+            <span className="text-[10px] font-bold text-slate-400 uppercase block">Pesquisa de Plenária</span>
             <span className="text-xl font-black text-[#800020]">{totalPlenaria}</span>
           </div>
           <div>
