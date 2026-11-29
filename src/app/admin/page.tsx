@@ -37,7 +37,9 @@ import {
   AlertTriangle,
   RotateCcw,
   Loader2,
-  Sparkles
+  Sparkles,
+  Printer,
+  Download
 } from "lucide-react";
 
 interface OfficialSurveyResponse {
@@ -2495,6 +2497,29 @@ export default function AdminPage() {
                       </>
                     )}
                   </button>
+
+                  {/* Ações de Impressão e Download direto de PDF usando a análise armazenada sem nova chamada */}
+                  <a
+                    href={`/admin/relatorio-print?tipo=inteligencia_ia&modulo=${filtroModuloIA}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-bold rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
+                    title="Abrir visualização de impressão A4"
+                  >
+                    <Printer className="w-3.5 h-3.5 text-[#800020]" />
+                    <span>Imprimir Relatório</span>
+                  </a>
+
+                  <a
+                    href={`/admin/relatorio-print?tipo=inteligencia_ia&modulo=${filtroModuloIA}&auto=print`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-bold rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
+                    title="Baixar em formato PDF"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Baixar PDF</span>
+                  </a>
                 </div>
               </div>
 
