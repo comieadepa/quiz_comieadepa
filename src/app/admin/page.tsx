@@ -472,10 +472,10 @@ export default function AdminPage() {
   // TELA DE LOGIN
   if (isAuthenticated === false) {
     return (
-      <main className="min-h-screen bg-[#591013] flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-[#FFFDF9] border-[3px] border-[#D8BC86] rounded-[24px] shadow-2xl p-6 sm:p-8">
+      <main className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+        <div className="w-full max-w-sm bg-white border border-slate-200/80 rounded-2xl shadow-xl p-6 sm:p-7">
           <div className="flex flex-col items-center text-center mb-6">
-            <div className="relative w-20 h-24 mb-3 drop-shadow">
+            <div className="relative w-16 h-20 mb-3 drop-shadow-sm">
               <Image
                 src="/img/brasao_oficial_comieadepa.png"
                 alt="Brasão COMIEADEPA"
@@ -483,17 +483,17 @@ export default function AdminPage() {
                 className="object-contain"
               />
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-[#800020] uppercase font-serif">
+            <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
               Central de Gestão
             </h1>
-            <p className="text-xs text-[#8C6D47] font-semibold mt-1 uppercase">
+            <p className="text-xs text-amber-800 font-medium mt-0.5">
               Pesquisas Institucionais COMIEADEPA
             </p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-[#800020] uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Chave de Acesso Administrativa
               </label>
               <div className="relative">
@@ -502,15 +502,15 @@ export default function AdminPage() {
                   value={accessKey}
                   onChange={(e) => setAccessKey(e.target.value)}
                   placeholder="Informe a chave de acesso..."
-                  className="w-full bg-white border-2 border-[#D8BC86] focus:border-[#800020] rounded-xl px-4 py-3 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 font-mono"
+                  className="w-full bg-slate-50 border border-slate-300 focus:border-[#800020] focus:bg-white rounded-xl px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-all placeholder:text-slate-400 font-mono shadow-2xs"
                   required
                 />
-                <Lock className="w-4 h-4 text-[#8C6D47] absolute right-3.5 top-3.5" />
+                <Lock className="w-4 h-4 text-slate-400 absolute right-3.5 top-3" />
               </div>
             </div>
 
             {authError && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+              <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{authError}</span>
               </div>
@@ -519,26 +519,26 @@ export default function AdminPage() {
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#800020] via-[#750215] to-[#54040E] hover:from-[#9D0F2D] hover:to-[#6E0A1E] text-white font-bold text-sm tracking-wider uppercase shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#800020] hover:bg-[#6A001A] text-white font-medium text-sm shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {authLoading ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  <RefreshCw className="w-4 h-4 animate-spin text-amber-300" />
                   <span>Validando Chave...</span>
                 </>
               ) : (
                 <>
-                  <Lock className="w-4 h-4" />
-                  <span>Acessar Central</span>
+                  <Lock className="w-4 h-4 text-amber-300" />
+                  <span>Acessar Painel</span>
                 </>
               )}
             </button>
           </form>
 
-          <div className="mt-6 pt-4 border-t border-[#E5CCA0]/60 text-center">
+          <div className="mt-5 pt-3.5 border-t border-slate-100 text-center">
             <Link
               href="/"
-              className="text-xs text-[#8C6D47] hover:text-[#800020] font-semibold transition-colors"
+              className="text-xs text-slate-500 hover:text-slate-800 font-medium transition-colors"
             >
               ← Voltar para a Página Inicial
             </Link>
@@ -561,15 +561,15 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F4F0] flex flex-col antialiased text-slate-800">
+    <div className="min-h-screen bg-slate-50/80 flex flex-col antialiased text-slate-800">
       
       {/* BARRA SUPERIOR (HEADER) */}
-      <header className="sticky top-0 z-40 bg-[#591013] border-b border-[#D8BC86]/40 text-white shadow-md">
-        <div className="flex items-center justify-between px-4 py-2.5 sm:px-6">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-40 bg-[#591013] border-b border-amber-500/20 text-white shadow-xs">
+        <div className="flex items-center justify-between px-3.5 py-2 sm:px-6">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="hidden lg:flex p-1.5 rounded-lg hover:bg-white/10 text-[#E5B533] transition-colors cursor-pointer"
+              className="hidden lg:flex p-1.5 rounded-lg hover:bg-white/10 text-amber-300 transition-colors cursor-pointer"
               title="Recolher / Expandir menu"
             >
               <Menu className="w-5 h-5" />
@@ -577,13 +577,14 @@ export default function AdminPage() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex lg:hidden p-1.5 rounded-lg hover:bg-white/10 text-[#E5B533] transition-colors cursor-pointer"
+              className="flex lg:hidden p-1.5 rounded-lg hover:bg-white/10 text-amber-300 transition-colors cursor-pointer"
+              aria-label="Abrir menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
 
             <div className="flex items-center gap-2.5">
-              <div className="relative w-8 h-10 shrink-0">
+              <div className="relative w-7 h-9 shrink-0">
                 <Image
                   src="/img/brasao_oficial_comieadepa.png"
                   alt="Brasão"
@@ -592,28 +593,28 @@ export default function AdminPage() {
                 />
               </div>
               <div>
-                <h1 className="text-sm sm:text-base font-black tracking-wide text-white font-serif uppercase">
+                <h1 className="text-sm font-bold tracking-tight text-white leading-tight">
                   COMIEADEPA
                 </h1>
-                <p className="text-[10px] text-[#E5CCA0] font-semibold uppercase tracking-wider hidden sm:block">
+                <p className="text-[10px] text-amber-200/80 font-medium tracking-wide hidden sm:block">
                   Central de Gestão e Controle Operacional
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3">
             {/* Banner de status rápido da plenária */}
-            <div className="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 border border-[#E5B533]/30 text-xs">
-              <span className="text-slate-300 font-semibold">Plenária:</span>
-              <span className={`font-black uppercase ${
+            <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 rounded-full bg-black/25 border border-white/10 text-[11px] sm:text-xs">
+              <span className="text-slate-300 font-medium hidden xs:inline">Plenária:</span>
+              <span className={`font-semibold ${
                 pPlenaria?.status === "aberta" ? "text-emerald-400" :
                 pPlenaria?.status === "encerrada" ? "text-rose-400" : "text-amber-400"
               }`}>
-                {pPlenaria?.status || "aguardando"}
+                {pPlenaria?.status === "aberta" ? "Aberta" : pPlenaria?.status === "encerrada" ? "Encerrada" : "Aguardando"}
               </span>
               {pPlenaria?.status === "aberta" && segundosRestantes > 0 && (
-                <span className="font-mono text-emerald-300 font-bold ml-1">
+                <span className="font-mono text-emerald-300 font-bold ml-0.5">
                   ({formatTimer(segundosRestantes)})
                 </span>
               )}
@@ -622,7 +623,7 @@ export default function AdminPage() {
             <button
               onClick={fetchData}
               disabled={loading}
-              className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-[#E5B533] transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 transition-colors cursor-pointer"
               title="Atualizar Dados"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
@@ -630,7 +631,7 @@ export default function AdminPage() {
 
             <button
               onClick={handleLogout}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-900/60 hover:bg-rose-800 text-white text-xs font-bold transition-all border border-rose-500/40 cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-white text-xs font-medium transition-all border border-rose-500/30 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Sair</span>
@@ -639,29 +640,37 @@ export default function AdminPage() {
         </div>
       </header>
 
+      {/* OVERLAY ESCURO PARA MOBILE DRAWER */}
+      {mobileMenuOpen && (
+        <div 
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-30 lg:hidden transition-opacity"
+        />
+      )}
+
       {/* CORPO PRINCIPAL */}
       <div className="flex flex-1 relative overflow-hidden">
         
         {/* SIDEBAR */}
         <aside
           className={`
-            fixed lg:static inset-y-0 left-0 z-30 bg-[#2D0609] border-r border-[#D8BC86]/30 text-white transition-all duration-300 flex flex-col justify-between
-            ${mobileMenuOpen ? "translate-x-0 w-64" : "-translate-x-full lg:translate-x-0"}
-            ${sidebarCollapsed ? "lg:w-20" : "lg:w-64"}
+            fixed lg:static inset-y-0 left-0 z-40 bg-[#1F0406] border-r border-[#D8BC86]/20 text-slate-200 transition-all duration-300 ease-in-out flex flex-col justify-between shadow-xl lg:shadow-none
+            ${mobileMenuOpen ? "translate-x-0 w-64 max-w-[85vw]" : "-translate-x-full lg:translate-x-0"}
+            ${sidebarCollapsed ? "lg:w-18" : "lg:w-64"}
           `}
-          style={{ top: "57px" }}
+          style={{ top: "53px" }}
         >
-          <nav className="p-3 space-y-1.5 overflow-y-auto">
+          <nav className="p-3 space-y-1 overflow-y-auto">
             {/* 1. Visão Geral */}
             <button
               onClick={() => { setActiveSection("visao_geral"); setMobileMenuOpen(false); }}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer text-left ${
                 activeSection === "visao_geral"
-                  ? "bg-[#800020] text-[#E5B533] shadow-md border border-[#D8BC86]/40"
-                  : "text-[#E5CCA0]/80 hover:bg-white/5 hover:text-white"
+                  ? "bg-[#800020] text-amber-200 shadow-xs border border-amber-400/20"
+                  : "text-slate-300 hover:bg-white/5 hover:text-white"
               }`}
             >
-              <LayoutDashboard className="w-4 h-4 shrink-0" />
+              <LayoutDashboard className="w-[18px] h-[18px] shrink-0 text-amber-400/90" />
               {!sidebarCollapsed && <span>Visão Geral</span>}
             </button>
 
@@ -669,42 +678,42 @@ export default function AdminPage() {
             <div className="pt-2">
               <button
                 onClick={() => setPlenariaSubmenuOpen(!plenariaSubmenuOpen)}
-                className="w-full flex items-center justify-between px-3.5 py-2 text-xs font-bold text-[#E5CCA0] uppercase tracking-wider hover:text-white"
+                className="w-full flex items-center justify-between px-3 py-2 text-[11px] font-semibold text-amber-200/60 uppercase tracking-wider hover:text-amber-200 transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <Vote className="w-4 h-4 text-[#E5B533]" />
+                  <Vote className="w-[18px] h-[18px] text-amber-400/90 shrink-0" />
                   {!sidebarCollapsed && <span>Plenária</span>}
                 </div>
-                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 transition-transform ${plenariaSubmenuOpen ? "rotate-180" : ""}`} />}
+                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${plenariaSubmenuOpen ? "rotate-180" : ""}`} />}
               </button>
 
               {(plenariaSubmenuOpen || sidebarCollapsed) && (
-                <div className={`space-y-1 ${!sidebarCollapsed ? "pl-6 mt-1" : ""}`}>
+                <div className={`space-y-0.5 ${!sidebarCollapsed ? "pl-7 mt-1 border-l border-white/5 ml-4" : ""}`}>
                   <button
                     onClick={() => { setActiveSection("plenaria_controle"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
-                      activeSection === "plenaria_controle" ? "bg-[#800020] text-white" : "text-[#E5CCA0]/70 hover:text-white"
+                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
+                      activeSection === "plenaria_controle" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
                     }`}
                   >
-                    <Radio className="w-3.5 h-3.5 text-[#E5B533]" />
+                    <Radio className="w-4 h-4 text-amber-400/80 shrink-0" />
                     {!sidebarCollapsed && <span>Controle Operacional</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("plenaria_resultados"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
-                      activeSection === "plenaria_resultados" ? "bg-[#800020] text-white" : "text-[#E5CCA0]/70 hover:text-white"
+                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
+                      activeSection === "plenaria_resultados" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
                     }`}
                   >
-                    <BarChart3 className="w-3.5 h-3.5 text-[#E5B533]" />
+                    <BarChart3 className="w-4 h-4 text-amber-400/80 shrink-0" />
                     {!sidebarCollapsed && <span>Resultados Detalhados</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("plenaria_qrcode"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
-                      activeSection === "plenaria_qrcode" ? "bg-[#800020] text-white" : "text-[#E5CCA0]/70 hover:text-white"
+                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
+                      activeSection === "plenaria_qrcode" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
                     }`}
                   >
-                    <QrCode className="w-3.5 h-3.5 text-[#E5B533]" />
+                    <QrCode className="w-4 h-4 text-amber-400/80 shrink-0" />
                     {!sidebarCollapsed && <span>QR Code Oficial</span>}
                   </button>
                 </div>
@@ -715,51 +724,51 @@ export default function AdminPage() {
             <div className="pt-2">
               <button
                 onClick={() => setPublicaSubmenuOpen(!publicaSubmenuOpen)}
-                className="w-full flex items-center justify-between px-3.5 py-2 text-xs font-bold text-[#E5CCA0] uppercase tracking-wider hover:text-white"
+                className="w-full flex items-center justify-between px-3 py-2 text-[11px] font-semibold text-amber-200/60 uppercase tracking-wider hover:text-amber-200 transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <Users className="w-4 h-4 text-[#E5B533]" />
+                  <Users className="w-[18px] h-[18px] text-amber-400/90 shrink-0" />
                   {!sidebarCollapsed && <span>Pesquisa Pública</span>}
                 </div>
-                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 transition-transform ${publicaSubmenuOpen ? "rotate-180" : ""}`} />}
+                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${publicaSubmenuOpen ? "rotate-180" : ""}`} />}
               </button>
 
               {(publicaSubmenuOpen || sidebarCollapsed) && (
-                <div className={`space-y-1 ${!sidebarCollapsed ? "pl-6 mt-1" : ""}`}>
+                <div className={`space-y-0.5 ${!sidebarCollapsed ? "pl-7 mt-1 border-l border-white/5 ml-4" : ""}`}>
                   <button
                     onClick={() => { setActiveSection("publica_entrevistas"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
-                      activeSection === "publica_entrevistas" ? "bg-[#800020] text-white" : "text-[#E5CCA0]/70 hover:text-white"
+                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
+                      activeSection === "publica_entrevistas" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
                     }`}
                   >
-                    <FileText className="w-3.5 h-3.5 text-[#E5B533]" />
+                    <FileText className="w-4 h-4 text-amber-400/80 shrink-0" />
                     {!sidebarCollapsed && <span>Entrevistas</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("publica_entrevistadores"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
-                      activeSection === "publica_entrevistadores" ? "bg-[#800020] text-white" : "text-[#E5CCA0]/70 hover:text-white"
+                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
+                      activeSection === "publica_entrevistadores" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
                     }`}
                   >
-                    <UserCheck className="w-3.5 h-3.5 text-[#E5B533]" />
+                    <UserCheck className="w-4 h-4 text-amber-400/80 shrink-0" />
                     {!sidebarCollapsed && <span>Entrevistadores</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("publica_resultados"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
-                      activeSection === "publica_resultados" ? "bg-[#800020] text-white" : "text-[#E5CCA0]/70 hover:text-white"
+                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
+                      activeSection === "publica_resultados" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
                     }`}
                   >
-                    <BarChart3 className="w-3.5 h-3.5 text-[#E5B533]" />
+                    <BarChart3 className="w-4 h-4 text-amber-400/80 shrink-0" />
                     {!sidebarCollapsed && <span>Resultados de Campo</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("publica_qrcode"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
-                      activeSection === "publica_qrcode" ? "bg-[#800020] text-white" : "text-[#E5CCA0]/70 hover:text-white"
+                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
+                      activeSection === "publica_qrcode" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
                     }`}
                   >
-                    <QrCode className="w-3.5 h-3.5 text-[#E5B533]" />
+                    <QrCode className="w-4 h-4 text-amber-400/80 shrink-0" />
                     {!sidebarCollapsed && <span>QR Code Público</span>}
                   </button>
                 </div>
@@ -770,50 +779,50 @@ export default function AdminPage() {
             <div className="pt-2">
               <button
                 onClick={() => setDocumentosSubmenuOpen(!documentosSubmenuOpen)}
-                className="w-full flex items-center justify-between px-3.5 py-2 text-xs font-bold text-[#E5CCA0] uppercase tracking-wider hover:text-white"
+                className="w-full flex items-center justify-between px-3 py-2 text-[11px] font-semibold text-amber-200/60 uppercase tracking-wider hover:text-amber-200 transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <FileText className="w-4 h-4 text-[#E5B533]" />
+                  <FileSpreadsheet className="w-[18px] h-[18px] text-amber-400/90 shrink-0" />
                   {!sidebarCollapsed && <span>Documentos</span>}
                 </div>
-                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 transition-transform ${documentosSubmenuOpen ? "rotate-180" : ""}`} />}
+                {!sidebarCollapsed && <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${documentosSubmenuOpen ? "rotate-180" : ""}`} />}
               </button>
 
               {(documentosSubmenuOpen || sidebarCollapsed) && (
-                <div className={`space-y-1 ${!sidebarCollapsed ? "pl-6 mt-1" : ""}`}>
+                <div className={`space-y-0.5 ${!sidebarCollapsed ? "pl-7 mt-1 border-l border-white/5 ml-4" : ""}`}>
                   <button
                     onClick={() => { setActiveSection("documentos_relatorios"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
-                      activeSection === "documentos_relatorios" ? "bg-[#800020] text-white" : "text-[#E5CCA0]/70 hover:text-white"
+                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
+                      activeSection === "documentos_relatorios" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
                     }`}
                   >
-                    <FileText className="w-3.5 h-3.5 text-[#E5B533]" />
+                    <FileText className="w-4 h-4 text-amber-400/80 shrink-0" />
                     {!sidebarCollapsed && <span>Relatórios PDF</span>}
                   </button>
                   <button
                     onClick={() => { setActiveSection("documentos_exportacoes"); setMobileMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
-                      activeSection === "documentos_exportacoes" ? "bg-[#800020] text-white" : "text-[#E5CCA0]/70 hover:text-white"
+                    className={`w-full text-left px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer flex items-center gap-2.5 ${
+                      activeSection === "documentos_exportacoes" ? "bg-[#800020] text-amber-200 font-semibold" : "text-slate-300/80 hover:text-white hover:bg-white/5"
                     }`}
                   >
-                    <FileSpreadsheet className="w-3.5 h-3.5 text-[#E5B533]" />
-                    {!sidebarCollapsed && <span>Exportações CSV</span>}
+                    <FileSpreadsheet className="w-4 h-4 text-amber-400/80 shrink-0" />
+                    {!sidebarCollapsed && <span>Exportações CSV / XLSX</span>}
                   </button>
                 </div>
               )}
             </div>
 
-            {/* 5. Inteligência Institucional por IA (Lote 07) */}
+            {/* 5. Inteligência Institucional por IA */}
             <div className="pt-2">
               <button
                 onClick={() => { setActiveSection("inteligencia_ia"); setMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer text-left ${
                   activeSection === "inteligencia_ia"
-                    ? "bg-[#800020] text-[#E5B533] shadow-md border border-[#D8BC86]/40"
-                    : "text-[#E5CCA0]/80 hover:bg-white/5 hover:text-white"
+                    ? "bg-[#800020] text-amber-200 shadow-xs border border-amber-400/20"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white"
                 }`}
               >
-                <Sparkles className="w-4 h-4 shrink-0 text-[#E5B533]" />
+                <Sparkles className="w-[18px] h-[18px] shrink-0 text-amber-400/90" />
                 {!sidebarCollapsed && <span>Inteligência por IA</span>}
               </button>
             </div>
@@ -822,34 +831,34 @@ export default function AdminPage() {
             <div className="pt-2">
               <button
                 onClick={() => { setActiveSection("configuracoes"); setMobileMenuOpen(false); }}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors cursor-pointer text-left ${
                   activeSection === "configuracoes"
-                    ? "bg-[#800020] text-[#E5B533] shadow-md border border-[#D8BC86]/40"
-                    : "text-[#E5CCA0]/80 hover:bg-white/5 hover:text-white"
+                    ? "bg-[#800020] text-amber-200 shadow-xs border border-amber-400/20"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white"
                 }`}
               >
-                <Settings className="w-4 h-4 shrink-0" />
+                <Settings className="w-[18px] h-[18px] shrink-0 text-amber-400/90" />
                 {!sidebarCollapsed && <span>Configurações</span>}
               </button>
             </div>
           </nav>
 
           {!sidebarCollapsed && (
-            <div className="p-3 m-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-[#E5CCA0]/80 text-center">
-              <span>COMIEADEPA • AGO 2026</span>
-              <p className="text-[10px] text-white/50">Módulo Operacional Lote 02</p>
+            <div className="p-3 m-3 rounded-lg bg-white/5 border border-white/5 text-[11px] text-slate-400 text-center">
+              <span className="font-semibold text-slate-300">COMIEADEPA • AGO 2026</span>
+              <p className="text-[10px] text-slate-500 mt-0.5">Central Integrada</p>
             </div>
           )}
         </aside>
 
         {/* CONTEÚDO PRINCIPAL */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+        <main className="flex-1 overflow-y-auto p-3.5 sm:p-5 lg:p-6 space-y-5">
           
           {/* SEÇÃO 1: VISÃO GERAL */}
           {activeSection === "visao_geral" && (
             <div className="space-y-6 max-w-7xl mx-auto">
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                   Visão Geral das Pesquisas
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -859,7 +868,7 @@ export default function AdminPage() {
 
               {/* CARDS COM DADOS REAIS */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs flex items-center justify-between">
                   <div>
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total de Participações</span>
                     <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">{resumo.total_geral}</h3>
@@ -870,7 +879,7 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs flex items-center justify-between">
                   <div>
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Respostas Plenária</span>
                     <h3 className="text-2xl sm:text-3xl font-black text-[#800020] mt-1">{resumo.total_plenaria}</h3>
@@ -881,7 +890,7 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs flex items-center justify-between">
                   <div>
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Entrevistas Públicas</span>
                     <h3 className="text-2xl sm:text-3xl font-black text-slate-700 mt-1">{resumo.total_publica}</h3>
@@ -892,7 +901,7 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs flex items-center justify-between">
                   <div>
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Média Gestão (Plenária)</span>
                     <h3 className="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">
@@ -943,7 +952,7 @@ export default function AdminPage() {
               {dashboardsData?.resumo_geral && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Participações por Hora */}
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                  <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-4">
                     <div className="flex items-center justify-between">
                       <h4 className="text-sm font-black text-slate-800 uppercase tracking-wider">
                         Participações por Horário
@@ -982,7 +991,7 @@ export default function AdminPage() {
                   </div>
 
                   {/* Regiões Alcançadas */}
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                  <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-4">
                     <div className="flex items-center justify-between">
                       <h4 className="text-sm font-black text-slate-800 uppercase tracking-wider">
                         Alcance por Região
@@ -1015,7 +1024,7 @@ export default function AdminPage() {
           {activeSection === "plenaria_controle" && (
             <div className="space-y-6 max-w-4xl mx-auto">
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                   Mesa de Controle da Plenária
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -1284,7 +1293,7 @@ export default function AdminPage() {
             <div className="space-y-6 max-w-7xl mx-auto">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                  <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                     Resultados da Plenária
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -1322,7 +1331,7 @@ export default function AdminPage() {
 
               {/* Tabela Oficial de Respostas */}
               <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto max-w-full touch-pan-x">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-black text-slate-600 uppercase tracking-wider">
@@ -1387,7 +1396,7 @@ export default function AdminPage() {
               {dashboardsData?.plenaria_analytics && (
                 <div className="space-y-6 pt-4">
                   {/* Distribuição das Notas Q1 (0 a 10) */}
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                  <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-4">
                     <div className="flex items-center justify-between">
                       <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                         Distribuição da Avaliação Administrativa (Q1: 0 a 10)
@@ -1532,7 +1541,7 @@ export default function AdminPage() {
                   </div>
 
                   {/* Mural de Sugestões e Comentários (Q8) */}
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                  <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-4">
                     <div className="flex items-center justify-between">
                       <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                         Mural de Sugestões e Observações Livres (Q8)
@@ -1554,7 +1563,7 @@ export default function AdminPage() {
                                 Nota: {c.nota} • {new Date(c.data).toLocaleDateString("pt-BR")}
                               </span>
                             </div>
-                            <p className="text-slate-700 leading-relaxed font-serif italic">"{c.comentario}"</p>
+                            <p className="text-slate-700 leading-relaxed font-sans italic">"{c.comentario}"</p>
                           </div>
                         ))}
                       </div>
@@ -1569,7 +1578,7 @@ export default function AdminPage() {
           {activeSection === "plenaria_qrcode" && (
             <div className="space-y-6 max-w-xl mx-auto text-center">
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                   QR Code da Plenária
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -1607,7 +1616,7 @@ export default function AdminPage() {
             <div className="space-y-6 max-w-4xl mx-auto">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                  <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                     Pesquisa Pública de Campo
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -1654,7 +1663,7 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+              <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-3">
                 <h4 className="text-sm font-bold text-slate-800">Diretrizes da Coleta de Campo</h4>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   • <strong>Abordagem:</strong> "Bom dia, pastor! Estamos ouvindo os ministros aqui na Convenção, é rapidinho e ninguém se identifica. O senhor pode ajudar?"<br />
@@ -1699,7 +1708,7 @@ export default function AdminPage() {
             <div className="space-y-6 max-w-5xl mx-auto">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                  <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                     Equipe de Entrevistadores de Campo
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -1728,7 +1737,7 @@ export default function AdminPage() {
                     Nenhum entrevistador credenciado ainda. Clique no botão acima para adicionar membros da equipe.
                   </div>
                 ) : (
-                  <div className="overflow-x-auto">
+                  <div className="overflow-x-auto max-w-full touch-pan-x">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-black text-slate-600 uppercase tracking-wider">
@@ -1878,7 +1887,7 @@ export default function AdminPage() {
             <div className="space-y-6 max-w-7xl mx-auto">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                  <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                     Dashboard da Pesquisa Pública de Campo
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -2005,7 +2014,7 @@ export default function AdminPage() {
                   </div>
 
                   {/* Respostas Abertas Agrupadas por Pergunta */}
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                  <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-4">
                     <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       Relatos e Respostas Abertas dos Ministros
                     </h4>
@@ -2196,7 +2205,7 @@ export default function AdminPage() {
           {activeSection === "documentos_relatorios" && (
             <div className="space-y-6 max-w-4xl mx-auto">
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                   Relatórios Oficiais em PDF (Formato A4)
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -2206,7 +2215,7 @@ export default function AdminPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* 1. Relatório Executivo da Plenária */}
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 flex flex-col justify-between">
+                <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs space-y-3 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-[#800020] uppercase bg-[#800020]/10 px-2 py-0.5 rounded">
                       Plenária • Executivo
@@ -2227,7 +2236,7 @@ export default function AdminPage() {
                 </div>
 
                 {/* 2. Relatório Analítico Completo da Plenária */}
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 flex flex-col justify-between">
+                <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs space-y-3 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-[#800020] uppercase bg-[#800020]/10 px-2 py-0.5 rounded">
                       Plenária • Completo
@@ -2248,7 +2257,7 @@ export default function AdminPage() {
                 </div>
 
                 {/* 3. Relatório Executivo da Pesquisa Pública */}
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 flex flex-col justify-between">
+                <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs space-y-3 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-blue-700 uppercase bg-blue-50 px-2 py-0.5 rounded">
                       Pública • Executivo
@@ -2269,7 +2278,7 @@ export default function AdminPage() {
                 </div>
 
                 {/* 4. Relatório Analítico da Pesquisa Pública */}
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 flex flex-col justify-between">
+                <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs space-y-3 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-blue-700 uppercase bg-blue-50 px-2 py-0.5 rounded">
                       Pública • Completo
@@ -2290,7 +2299,7 @@ export default function AdminPage() {
                 </div>
 
                 {/* 5. Relatório Institucional Consolidado */}
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 flex flex-col justify-between">
+                <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs space-y-3 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-emerald-700 uppercase bg-emerald-50 px-2 py-0.5 rounded">
                       Geral • Integrado
@@ -2311,7 +2320,7 @@ export default function AdminPage() {
                 </div>
 
                 {/* 6. Produtividade dos Entrevistadores */}
-                <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 flex flex-col justify-between">
+                <div className="bg-white rounded-xl p-4 sm:p-5 bg-white border border-slate-200/70 shadow-2xs space-y-3 flex flex-col justify-between">
                   <div>
                     <span className="text-[10px] font-bold text-slate-700 uppercase bg-slate-100 px-2 py-0.5 rounded">
                       Operacional
@@ -2338,7 +2347,7 @@ export default function AdminPage() {
           {activeSection === "documentos_exportacoes" && (
             <div className="space-y-6 max-w-4xl mx-auto">
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                   Exportação de Dados Brutos
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -2346,7 +2355,7 @@ export default function AdminPage() {
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-4">
                 {/* Plenária */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50 gap-3">
                   <div className="flex items-center gap-3">
@@ -2401,7 +2410,7 @@ export default function AdminPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-6 h-6 text-[#800020]" />
-                    <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                    <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                       Inteligência Institucional por IA
                     </h2>
                   </div>
@@ -2474,11 +2483,11 @@ export default function AdminPage() {
               ) : (
                 <div className="space-y-6">
                   {/* SÍNTESE EXECUTIVA */}
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-2">
+                  <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-2">
                     <span className="text-xs font-black uppercase text-[#800020] tracking-wider block">
                       Síntese Executiva Institucional
                     </span>
-                    <p className="text-sm text-slate-800 leading-relaxed font-serif">
+                    <p className="text-sm text-slate-800 leading-relaxed font-sans">
                       {analiseIA.sintese_executiva}
                     </p>
                   </div>
@@ -2549,7 +2558,7 @@ export default function AdminPage() {
           {activeSection === "configuracoes" && (
             <div className="space-y-6 max-w-3xl mx-auto">
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#800020] font-serif uppercase tracking-tight">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                   Configurações da Central
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -2557,7 +2566,7 @@ export default function AdminPage() {
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <div className="bg-white rounded-xl p-4 sm:p-6 bg-white border border-slate-200/70 shadow-2xs space-y-4">
                 <div className="space-y-2 pb-4 border-b border-slate-100">
                   <h4 className="text-sm font-bold text-slate-900">Autenticação e Sessão</h4>
                   <p className="text-xs text-slate-500">
