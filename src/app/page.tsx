@@ -1,19 +1,47 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ShieldCheck, Clock, Smartphone, ChevronRight, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Clock, Smartphone, ChevronRight, CheckCircle2, Lock, AlertCircle } from "lucide-react";
 
 export default function Home() {
   const [alreadyCompleted, setAlreadyCompleted] = useState(false);
+  const [surveyStatus, setSurveyStatus] = useState<"aguardando" | "aberta" | "encerrada">("aguardando");
+  const [statusLoading, setStatusLoading] = useState(true);
 
+  // 1. Verifica sessão local (se já respondeu nesta sessão)
   useEffect(() => {
     if (typeof window !== "undefined") {
       const isDone = sessionStorage.getItem("pesquisa_concluida_ago2026") === "true";
       setAlreadyCompleted(isDone);
     }
   }, []);
+
+  // 2. Consulta status operacional em tempo real via /api/pesquisa/status
+  const fetchStatus = useCallback(async () => {
+    try {
+      const res = await fetch("/api/pesquisa/status", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        setSurveyStatus(data.status || "aguardando");
+      }
+    } catch (err) {
+      console.error("Erro ao verificar status da pesquisa:", err);
+    } finally {
+      setStatusLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchStatus();
+    // Polling a cada 3 segundos para que a liberação/encerramento da Presidência
+    // habilite ou bloqueie o botão automaticamente sem precisar recarregar a página ou reler o QR Code
+    const interval = setInterval(() => {
+      fetchStatus();
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [fetchStatus]);
 
   return (
     <main className="relative w-full min-h-[100dvh] bg-[#591013] flex flex-col items-center justify-between p-2.5 sm:p-5 md:p-8 short-screen-p select-none overflow-x-hidden overflow-y-auto">
@@ -57,9 +85,15 @@ export default function Home() {
           </h1>
 
           <p className="text-[#5C3D42] text-[11px] sm:text-sm md:text-base leading-relaxed max-w-lg mt-0.5 font-medium short-screen-desc">
-            {alreadyCompleted
-              ? "Sua avaliação nesta sessão já foi registrada com sucesso. Agradecemos sua valiosa colaboração na AGO 2026."
-              : "Sua participação é anônima e contribui para o aprimoramento contínuo dos serviços e decisões da Convenção."}
+            {alreadyCompleted ? (
+              "Sua avaliação nesta sessão já foi registrada com sucesso. Agradecemos sua valiosa colaboração na AGO 2026."
+            ) : surveyStatus === "aguardando" ? (
+              "A coleta oficial de votos ainda não foi iniciada. Por favor, aguarde o anúncio e a liberação da Presidência da Convenção."
+            ) : surveyStatus === "encerrada" ? (
+              "O período de votação desta sessão plenária foi encerrado pela Mesa Diretora. Agradecemos a participação de todos."
+            ) : (
+              "Sua participação é anônima e contribui para o aprimoramento contínuo dos serviços e decisões da Convenção."
+            )}
           </p>
         </div>
 
@@ -72,7 +106,9 @@ export default function Home() {
 
           <div className="flex flex-col items-center justify-center p-1.5 sm:p-2 rounded-xl bg-[#FAF0E1] border border-[#E7CE9E] text-center short-screen-chip-item">
             <Clock className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-[#800020] mb-0.5 shrink-0" />
-            <span className="text-[9px] sm:text-xs font-bold text-[#800020]">Rápido (2 min)</span>
+            <span className="text-[9px] sm:text-xs font-bold text-[#800020]">
+              {surveyStatus === "aberta" ? "Aberta Agora" : "Rápido (2 min)"}
+            </span>
           </div>
 
           <div className="flex flex-col items-center justify-center p-1.5 sm:p-2 rounded-xl bg-[#FAF0E1] border border-[#E7CE9E] text-center short-screen-chip-item">
@@ -81,7 +117,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Botão de Ação Principal (Ativo ou Bloqueado caso já realizada) */}
+        {/* Botão de Ação Principal: Controlado por Sessão e por Status da Presidência */}
         <div className="w-full max-w-md mt-2.5 sm:mt-5 short-screen-btn-box">
           {alreadyCompleted ? (
             <button
@@ -92,6 +128,33 @@ export default function Home() {
               <span className="flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-700 stroke-[2.5]" />
                 <span className="text-emerald-900 font-extrabold">PESQUISA JÁ REALIZADA</span>
+              </span>
+            </button>
+          ) : surveyStatus === "aguardando" ? (
+            <div className="flex flex-col items-center gap-2 w-full">
+              <button
+                type="button"
+                disabled
+                className="inline-flex items-center justify-center w-full min-h-[46px] sm:min-h-[58px] py-3 sm:py-4 px-5 sm:px-6 rounded-xl sm:rounded-2xl bg-amber-100/80 text-amber-900 font-black tracking-wider text-xs sm:text-sm uppercase border border-amber-300/80 cursor-not-allowed shadow-none short-screen-btn select-none"
+              >
+                <span className="flex items-center justify-center gap-2 text-center">
+                  <Lock className="w-4 h-4 text-amber-800 shrink-0" />
+                  <span>AGUARDE A LIBERAÇÃO DA PRESIDÊNCIA</span>
+                </span>
+              </button>
+              <span className="text-[11px] text-[#8C6D47] font-semibold animate-pulse">
+                O botão será liberado automaticamente assim que a pesquisa for aberta.
+              </span>
+            </div>
+          ) : surveyStatus === "encerrada" ? (
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center justify-center w-full min-h-[46px] sm:min-h-[58px] py-3 sm:py-4 px-5 sm:px-6 rounded-xl sm:rounded-2xl bg-rose-100 text-rose-900 font-black tracking-wider text-xs sm:text-sm uppercase border border-rose-300 cursor-not-allowed shadow-none short-screen-btn select-none"
+            >
+              <span className="flex items-center justify-center gap-2">
+                <AlertCircle className="w-4 h-4 text-rose-700 shrink-0" />
+                <span>PESQUISA ENCERRADA</span>
               </span>
             </button>
           ) : (

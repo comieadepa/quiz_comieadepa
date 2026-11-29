@@ -2,7 +2,11 @@ import { cookies } from "next/headers";
 import crypto from "crypto";
 
 const SESSION_COOKIE_NAME = "comieadepa_admin_session";
-const JWT_SECRET = process.env.ADMIN_JWT_SECRET || "default_comieadepa_ago_2026_secret";
+// Compatibilidade retroativa total: aceita ADMIN_JWT_SECRET ou ADMIN_SESSION_SECRET
+const JWT_SECRET = 
+  process.env.ADMIN_JWT_SECRET || 
+  process.env.ADMIN_SESSION_SECRET || 
+  "default_comieadepa_ago_2026_secret";
 
 /**
  * Cria um token assinado HMAC-SHA256 para a sessão administrativa.

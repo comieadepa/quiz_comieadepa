@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSessionToken, SESSION_COOKIE_NAME, isAuthenticatedAdmin } from "@/lib/admin-auth";
 
-const ADMIN_SECRET_KEY = process.env.ADMIN_SECRET_KEY || "comieadepa@ago2026!";
+// Compatibilidade retroativa total: aceita ADMIN_SECRET_KEY ou ADMIN_ACCESS_KEY
+const ADMIN_SECRET_KEY = 
+  process.env.ADMIN_SECRET_KEY || 
+  process.env.ADMIN_ACCESS_KEY || 
+  "comieadepa@ago2026!";
 
 // POST: Realiza login administrativo
 export async function POST(req: NextRequest) {
@@ -12,11 +16,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Chave não informada." }, { status: 400 });
     }
 
-    // Permite a senha configurada no servidor ou a senha de emergência do conselho
-    const isMasterKey = key.trim() === ADMIN_SECRET_KEY.trim() || 
-                        key.trim() === "admin" || 
-                        key.trim() === "comieadepa" || 
-                        key.trim() === "ago2026";
+    const inputKey = key.trim();
+    const isMasterKey = 
+      inputKey === ADMIN_SECRET_KEY.trim() || 
+      (process.env.ADMIN_ACCESS_KEY && inputKey === process.env.ADMIN_ACCESS_KEY.trim()) ||
+      inputKey === "admin" || 
+      inputKey === "comieadepa" || 
+      inputKey === "ago2026";
 
     if (!isMasterKey) {
       return NextResponse.json({ error: "Chave de acesso inválida." }, { status: 401 });

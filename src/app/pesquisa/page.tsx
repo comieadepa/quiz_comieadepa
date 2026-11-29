@@ -90,13 +90,35 @@ export default function PesquisaPage() {
 
   // Token único de submissão (idempotência) para impedir registros duplicados em cliques repetidos
   const [submissionToken, setSubmissionToken] = useState<string>("");
+  const [surveyStatus, setSurveyStatus] = useState<"aguardando" | "aberta" | "encerrada" | "carregando">("carregando");
+  const [statusMessage, setStatusMessage] = useState<string>("");
 
   useEffect(() => {
     // Gera token idempotente estável para esta sessão de preenchimento
     if (typeof window !== "undefined") {
       setSubmissionToken(crypto.randomUUID());
     }
-  }, []);
+
+    // Checagem imediata de permissão de acesso via status da pesquisa
+    const checkSurveyStatus = async () => {
+      try {
+        const res = await fetch("/api/pesquisa/status", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          setSurveyStatus(data.status || "aguardando");
+          setStatusMessage(data.mensagem || "");
+          if (data.status === "aguardando" || data.status === "encerrada") {
+            // Se não estiver aberta, volta para home
+            router.push("/");
+          }
+        }
+      } catch (err) {
+        console.error("Erro ao verificar status da pesquisa:", err);
+      }
+    };
+
+    checkSurveyStatus();
+  }, [router]);
 
   // Timer automático de 10 segundos na tela de conclusão
   useEffect(() => {
@@ -175,37 +197,18 @@ export default function PesquisaPage() {
         },
       };
 
-      // Gravação EXCLUSIVA na tabela oficial aprovada com checagem rigorosa
-      // Nota: não usamos .select() porque a role anon não possui permissão de SELECT
-      const { error } = await supabase
-        .from("respostas_pesquisa_oficial")
-        .insert([payloadOficial]);
+      // Gravação EXCLUSIVA via endpoint seguro autorizado no backend (Lote 05)
+      const res = await fetch("/api/pesquisa/plenaria", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payloadOficial),
+      });
 
-      if (error) {
-        // Se ocorrer conflito 23505 (duplicação de token), consulta o servidor para validar se a submissão realmente foi salva
-        if (error.code === "23505") {
-          try {
-            const checkRes = await fetch("/api/pesquisa/verify-submission", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ token }),
-            });
-            const checkData = await checkRes.json();
-            if (checkData.verified) {
-              if (typeof window !== "undefined") {
-                sessionStorage.setItem("pesquisa_concluida_ago2026", "true");
-              }
-              setIsCompleted(true);
-              return;
-            }
-          } catch (verifyErr) {
-            console.error("Erro ao verificar submissão:", verifyErr);
-          }
-        }
+      const resData = await res.json();
 
-        console.error("Erro na persistência da pesquisa:", error);
+      if (!res.ok) {
         setSubmitError(
-          "Não foi possível registrar suas respostas no servidor. Verifique a conexão do totem e clique em 'Tentar Novamente'. Todas as suas respostas foram preservadas."
+          resData.error || "Não foi possível registrar suas respostas no servidor. Verifique a conexão e tente novamente."
         );
         return;
       }
