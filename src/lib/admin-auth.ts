@@ -13,7 +13,7 @@ const JWT_SECRET =
  */
 export function createSessionToken(): string {
   const expiresAt = Date.now() + 8 * 60 * 60 * 1000; // 8 horas de validade
-  const payload = JSON.stringify({ role: "admin", exp: expiresAt });
+  const payload = JSON.stringify({ role: "admin", ver: 2, exp: expiresAt });
   const signature = crypto
     .createHmac("sha256", JWT_SECRET)
     .update(payload)
@@ -40,7 +40,7 @@ export function verifySessionToken(token: string): boolean {
 
     if (crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSig))) {
       const payload = JSON.parse(payloadStr);
-      if (payload.exp && payload.exp > Date.now()) {
+      if (payload.ver === 2 && payload.exp && payload.exp > Date.now()) {
         return true;
       }
     }

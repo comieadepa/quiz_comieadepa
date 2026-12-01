@@ -19,10 +19,7 @@ export async function POST(req: NextRequest) {
     const inputKey = key.trim();
     const isMasterKey = 
       inputKey === ADMIN_SECRET_KEY.trim() || 
-      (process.env.ADMIN_ACCESS_KEY && inputKey === process.env.ADMIN_ACCESS_KEY.trim()) ||
-      inputKey === "admin" || 
-      inputKey === "comieadepa" || 
-      inputKey === "ago2026";
+      (process.env.ADMIN_ACCESS_KEY && inputKey === process.env.ADMIN_ACCESS_KEY.trim());
 
     if (!isMasterKey) {
       return NextResponse.json({ error: "Chave de acesso inválida." }, { status: 401 });
