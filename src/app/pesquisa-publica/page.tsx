@@ -121,16 +121,18 @@ export default function PesquisaPublicaPage() {
       if (SpeechRecognition) {
         const recognition = new SpeechRecognition();
         recognition.continuous = true;
-        recognition.interimResults = true;
+        recognition.interimResults = false;
         recognition.lang = "pt-BR";
 
         recognition.onresult = (event: any) => {
-          let currentTranscript = "";
+          let finalTranscript = "";
           for (let i = event.resultIndex; i < event.results.length; i++) {
-            currentTranscript += event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalTranscript += event.results[i][0].transcript + " ";
+            }
           }
-          if (currentTranscript) {
-            handleVoiceAppend(currentTranscript);
+          if (finalTranscript.trim()) {
+            handleVoiceAppend(finalTranscript.trim());
           }
         };
 
@@ -143,6 +145,15 @@ export default function PesquisaPublicaPage() {
         };
 
         recognitionRef.current = recognition;
+
+        return () => {
+          try {
+            recognition.stop();
+          } catch {
+            // Ignora erro caso já esteja parado
+          }
+          setIsListening(false);
+        };
       }
     }
   }, [currentStage]);
@@ -154,7 +165,11 @@ export default function PesquisaPublicaPage() {
     }
 
     if (isListening) {
-      recognitionRef.current.stop();
+      try {
+        recognitionRef.current.stop();
+      } catch {
+        // Ignora caso já tenha sido encerrado
+      }
       setIsListening(false);
     } else {
       try {
@@ -162,6 +177,7 @@ export default function PesquisaPublicaPage() {
         setIsListening(true);
       } catch (e) {
         console.error(e);
+        setIsListening(false);
       }
     }
   };
@@ -740,7 +756,7 @@ export default function PesquisaPublicaPage() {
                     }`}
                   >
                     <Mic className="w-3.5 h-3.5" />
-                    {isListening ? "Ouvindo..." : "Ditar Resposta"}
+                    {isListening ? "Parar Transcrição" : "Iniciar Transcrição"}
                   </button>
                 )}
               </div>
